@@ -149,7 +149,7 @@
   <data name="FilterDbFiles" xml:space="preserve"><value>ڈیٹا بیس بیک اپ (*.db)|*.db</value></data>
   <data name="FilterHkBackupFiles" xml:space="preserve"><value>حساب کتاب بیک اپ (*.hkbackup)|*.hkbackup</value></data>
   <data name="FilterImageFiles" xml:space="preserve"><value>تصویری فائلیں (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg</value></data>
-  <data name="AppVersionLabel" xml:space="preserve"><value>ورژن ۱.۲.۰</value></data>
+  <data name="AppVersionLabel" xml:space="preserve"><value>ورژن ۱.۳.۰</value></data>
   <data name="BtnAddEntry" xml:space="preserve"><value>اندراج شامل کریں</value></data>
   <data name="LabelPrintFontSize" xml:space="preserve"><value>پرنٹ سائز</value></data>
   <data name="LabelPartyName" xml:space="preserve"><value>پارٹی کا نام</value></data>

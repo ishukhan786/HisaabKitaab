@@ -2,7 +2,7 @@
 ; Upgrading over an older version preserves all user data in %AppData%\HisaabKitaab\
 
 #define MyAppName "حساب کتاب"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.3.0"
 #define MyAppPublisher "حساب کتاب"
 #define MyAppExeName "HisaabKitaab.App.exe"
 

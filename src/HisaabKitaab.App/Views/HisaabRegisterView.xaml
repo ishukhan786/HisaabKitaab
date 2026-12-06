@@ -86,7 +86,22 @@
                         <DatePicker SelectedDate="{Binding DraftDate}"
                                     SelectedDateFormat="Short"
                                     Width="140"
-                                    VerticalAlignment="Center" />
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,6,0" />
+                        <ui:Button Icon="{ui:SymbolIcon ChevronRight24}"
+                                   ToolTip="پچھلی تاریخ"
+                                   Padding="8,6"
+                                   Command="{Binding PreviousDayCommand}"
+                                   Margin="0,0,4,0" />
+                        <ui:Button Content="{Binding Loc[BtnToday]}"
+                                   ToolTip="آج کی تاریخ"
+                                   Padding="12,6"
+                                   Command="{Binding GoToTodayCommand}"
+                                   Margin="0,0,4,0" />
+                        <ui:Button Icon="{ui:SymbolIcon ChevronLeft24}"
+                                   ToolTip="اگلی تاریخ"
+                                   Padding="8,6"
+                                   Command="{Binding NextDayCommand}" />
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
@@ -236,6 +251,88 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+        </Border>
+
+        <!-- Janch Partal (Audit Check) Strip -->
+        <Border Margin="0,0,0,8"
+                Padding="12,8"
+                CornerRadius="9"
+                Background="{DynamicResource SurfaceAltBrush}"
+                BorderBrush="{DynamicResource HeroCardBorderBrush}"
+                BorderThickness="1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:SymbolIcon Symbol="Calculator24"
+                                   FontSize="17"
+                                   Foreground="{DynamicResource PrimaryBrush}"
+                                   Margin="0,0,8,0" />
+                    <TextBlock Text="جانچ پڑتال:"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,12,0" />
+
+                    <TextBlock Text="فی انٹری چارجز (درہم):"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,6,0" />
+                    <ui:TextBox Width="68"
+                                Padding="8,4"
+                                FlowDirection="LeftToRight"
+                                beh:WesternDigitsBehavior.IsEnabled="True"
+                                Text="{Binding PerEntryCharge, Converter={StaticResource FlexibleRateConverter}, UpdateSourceTrigger=PropertyChanged}"
+                                Margin="0,0,14,0" />
+
+                    <TextBlock Text="انٹریاں:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding AuditEntryCount}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+
+                    <TextBlock Text="کل چارجز:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding AuditTotalCharges, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource BanamBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+
+                    <TextBlock Text="خالص درہم:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding AuditNetDirham, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
+
+                    <TextBlock Text="متوقع رقم:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                    <TextBlock Text="{Binding AuditExpectedPkr, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Border DockPanel.Dock="Right"
+                        HorizontalAlignment="Right"
+                        CornerRadius="8"
+                        BorderThickness="1.2"
+                        Padding="12,5">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{DynamicResource JamaSoftBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource JamaBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding HasAuditDifference}" Value="True">
+                                    <Setter Property="Background" Value="{DynamicResource BanamSoftBrush}" />
+                                    <Setter Property="BorderBrush" Value="{DynamicResource BanamBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding AuditStatusText}"
+                               FontSize="13"
+                               FontWeight="Bold"
+                               VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource JamaBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasAuditDifference}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource BanamBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+            </DockPanel>
         </Border>
 
         <!-- INLINE QUICK-ENTRY CARD (Full Width!) -->
@@ -468,88 +565,6 @@
                         </StackPanel>
                     </Border>
                 </Grid>
-
-                <!-- Janch Partal (Audit Check) Strip -->
-                <Border Margin="0,10,0,0"
-                        Padding="12,8"
-                        CornerRadius="9"
-                        Background="{DynamicResource SurfaceAltBrush}"
-                        BorderBrush="{DynamicResource HeroCardBorderBrush}"
-                        BorderThickness="1">
-                    <DockPanel>
-                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                            <ui:SymbolIcon Symbol="Calculator24"
-                                           FontSize="17"
-                                           Foreground="{DynamicResource PrimaryBrush}"
-                                           Margin="0,0,8,0" />
-                            <TextBlock Text="جانچ پڑتال:"
-                                       FontSize="13"
-                                       FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryBrush}"
-                                       VerticalAlignment="Center"
-                                       Margin="0,0,12,0" />
-
-                            <TextBlock Text="فی انٹری چارجز (درہم):"
-                                       FontSize="12"
-                                       FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                       VerticalAlignment="Center"
-                                       Margin="0,0,6,0" />
-                            <ui:TextBox Width="68"
-                                        Padding="8,4"
-                                        FlowDirection="LeftToRight"
-                                        beh:WesternDigitsBehavior.IsEnabled="True"
-                                        Text="{Binding PerEntryCharge, Converter={StaticResource FlexibleRateConverter}, UpdateSourceTrigger=PropertyChanged}"
-                                        Margin="0,0,14,0" />
-
-                            <TextBlock Text="انٹریاں:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
-                            <TextBlock Text="{Binding AuditEntryCount}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-
-                            <TextBlock Text="کل چارجز:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
-                            <TextBlock Text="{Binding AuditTotalCharges, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource BanamBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-
-                            <TextBlock Text="خالص درہم:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
-                            <TextBlock Text="{Binding AuditNetDirham, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
-
-                            <TextBlock Text="متوقع رقم:" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,4,0" />
-                            <TextBlock Text="{Binding AuditExpectedPkr, Converter={StaticResource MoneyFormatConverter}}" FontSize="12.5" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center" />
-                        </StackPanel>
-
-                        <Border DockPanel.Dock="Right"
-                                HorizontalAlignment="Right"
-                                CornerRadius="8"
-                                BorderThickness="1.2"
-                                Padding="12,5">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="{DynamicResource JamaSoftBrush}" />
-                                    <Setter Property="BorderBrush" Value="{DynamicResource JamaBrush}" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding HasAuditDifference}" Value="True">
-                                            <Setter Property="Background" Value="{DynamicResource BanamSoftBrush}" />
-                                            <Setter Property="BorderBrush" Value="{DynamicResource BanamBrush}" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <TextBlock Text="{Binding AuditStatusText}"
-                                       FontSize="13"
-                                       FontWeight="Bold"
-                                       VerticalAlignment="Center">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="{DynamicResource JamaBrush}" />
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding HasAuditDifference}" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource BanamBrush}" />
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </Border>
-                    </DockPanel>
-                </Border>
             </StackPanel>
         </Border>
     </Grid>

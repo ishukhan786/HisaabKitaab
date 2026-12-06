@@ -33,13 +33,16 @@ public class RoznamchaRepository : RepositoryBase<RoznamchaEntry>, IRoznamchaRep
     public async Task<decimal> GetOpeningBalanceAsync(DateTime date, CancellationToken cancellationToken = default)
     {
         var d = date.Date;
-        var prior = await Context.RoznamchaEntries
+        var lastBaqaya = await Context.RoznamchaEntries
             .AsNoTracking()
             .Where(e => e.Date < d)
-            .Select(e => new { e.Jama, e.Banam })
-            .ToListAsync(cancellationToken);
+            .OrderByDescending(e => e.Date)
+            .ThenByDescending(e => e.SortOrder)
+            .ThenByDescending(e => e.Id)
+            .Select(e => (decimal?)e.Baqaya)
+            .FirstOrDefaultAsync(cancellationToken);
 
-        return prior.Sum(x => x.Jama - x.Banam);
+        return lastBaqaya ?? 0m;
     }
 
     public async Task<decimal?> GetNaqdCashAsync(DateTime date, CancellationToken cancellationToken = default)

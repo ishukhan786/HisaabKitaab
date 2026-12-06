@@ -47,6 +47,23 @@ public static class DatabaseInitializer
 
             await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;", cancellationToken);
             await db.Database.ExecuteSqlRawAsync("PRAGMA synchronous=NORMAL;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA temp_store=MEMORY;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA cache_size=-16000;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA mmap_size=67108864;", cancellationToken);
+
+            // Composite indexes for fast queries at 100,000+ entries
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_IsDeleted_PartyId_Date_SerialNo ON HisaabRegisterEntries (IsDeleted, PartyId, Date, SerialNo, Id);",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_IsDeleted_Date_PartyId ON HisaabRegisterEntries (IsDeleted, Date, PartyId);",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_RoznamchaEntries_IsDeleted_Date_SortOrder ON RoznamchaEntries (IsDeleted, Date, SortOrder, Id);",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_CustomerLedgerEntries_IsDeleted_CustomerId_Date ON CustomerLedgerEntries (IsDeleted, CustomerId, Date, SortOrder, Id);",
+                cancellationToken);
         }
         catch (Exception ex)
         {

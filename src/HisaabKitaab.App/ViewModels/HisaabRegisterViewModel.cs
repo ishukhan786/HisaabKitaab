@@ -207,8 +207,16 @@ public partial class HisaabRegisterViewModel : ViewModelBase
         _toast = toast;
     }
 
+    private bool _hasInitializedDate;
+
     public async Task LoadAsync()
     {
+        if (!_hasInitializedDate)
+        {
+            _hasInitializedDate = true;
+            SyncSelectedDate(DateTime.Today);
+        }
+
         var settings = await _settingsService.GetSettingsAsync();
         ExchangeRate = settings.DefaultExchangeRate;
         BaqayaFormula = settings.BaqayaFormula;
@@ -350,14 +358,20 @@ public partial class HisaabRegisterViewModel : ViewModelBase
         _toast.ShowSuccess(Loc.GetString("MsgEntrySaved"));
     }
 
+    private readonly HashSet<int?> _resequencedParties = new();
+    private CancellationTokenSource? _searchDebounceCts;
+
     private async Task ReloadRowsAsync()
     {
         await _dbLock.WaitAsync();
         try
         {
-            await _registerRepo.ResequencePartySerialsAsync(SelectedParty?.Id);
-            var entries = await _registerRepo.SearchAsync(SearchQuery, null, null, SelectedParty?.Id);
-            var nextSerial = await _registerRepo.GetNextSerialNoAsync(SelectedParty?.Id);
+            var partyId = SelectedParty?.Id;
+            if (_resequencedParties.Add(partyId))
+                await _registerRepo.ResequencePartySerialsAsync(partyId);
+
+            var selectedDate = DraftDate.Date;
+            var entries = await _registerRepo.SearchAsync(SearchQuery, selectedDate, selectedDate, partyId);
 
             var list = entries.Select(e => new HisaabRegisterRowViewModel
             {
@@ -412,10 +426,32 @@ public partial class HisaabRegisterViewModel : ViewModelBase
     partial void OnDraftDateChanged(DateTime value)
     {
         if (_isSyncingDate) return;
-        DraftDate = value.Date;
+        var normalized = value.Date;
+        if (normalized != value)
+            SyncSelectedDate(normalized);
+
+        _ = ReloadRowsAsync();
     }
 
-    partial void OnSearchQueryChanged(string value) => _ = ReloadRowsAsync();
+    partial void OnSearchQueryChanged(string value)
+    {
+        _searchDebounceCts?.Cancel();
+        _searchDebounceCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _searchDebounceCts = cts;
+        _ = DebouncedReloadAsync(cts.Token);
+    }
+
+    private async Task DebouncedReloadAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(180, token);
+            if (!token.IsCancellationRequested)
+                await ReloadRowsAsync();
+        }
+        catch (TaskCanceledException) { }
+    }
 
     [RelayCommand]
     private async Task ApplyFilterAsync() => await ReloadRowsAsync();
@@ -574,7 +610,10 @@ public partial class HisaabRegisterViewModel : ViewModelBase
 
     [RelayCommand]
     private async Task PrintPreviewAsync()
-        => await ShowPreviewForRangeAsync(RangeFrom.Date, RangeTo.Date);
+    {
+        var selectedDate = DraftDate.Date;
+        await ShowPreviewForRangeAsync(selectedDate, selectedDate);
+    }
 
     [RelayCommand]
     private async Task PrintRangeAsync()
@@ -616,11 +655,12 @@ public partial class HisaabRegisterViewModel : ViewModelBase
     [RelayCommand]
     private async Task ExportPdfAsync()
     {
-        var entries = await _registerRepo.SearchAsync(SearchQuery, RangeFrom.Date, RangeTo.Date, SelectedParty?.Id);
+        var selectedDate = DraftDate.Date;
+        var entries = await _registerRepo.SearchAsync(SearchQuery, selectedDate, selectedDate, SelectedParty?.Id);
         var options = await BuildReportOptionsAsync();
-        var pdf = _reportService.GenerateRegisterLandscapePdf(entries, RangeFrom.Date, RangeTo.Date, options);
+        var pdf = _reportService.GenerateRegisterLandscapePdf(entries, selectedDate, selectedDate, options);
         var baseName = BuildPdfBaseName(options.PartyName);
-        var saved = _pdfLauncher.SavePdf(pdf, $"{baseName}_{DateTime.Today:dd-MM-yyyy}.pdf");
+        var saved = _pdfLauncher.SavePdf(pdf, $"{baseName}_{selectedDate:dd-MM-yyyy}.pdf");
         if (!string.IsNullOrEmpty(saved))
         {
             _toast.ShowSuccess(Loc.GetString("MsgPdfSaved"));

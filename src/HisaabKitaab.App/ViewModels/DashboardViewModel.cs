@@ -17,7 +17,6 @@ public partial class DashboardViewModel : ViewModelBase
     private readonly IBackupService _backupService;
     private readonly IToastService _toast;
     private IReadOnlyList<HisaabParty> _allParties = Array.Empty<HisaabParty>();
-    private IReadOnlyList<HisaabRegisterEntry> _allRegisterEntries = Array.Empty<HisaabRegisterEntry>();
 
     public LocalizationService Loc { get; }
 
@@ -76,26 +75,24 @@ public partial class DashboardViewModel : ViewModelBase
         var todayRoz = await _roznamchaRepo.GetByDateAsync(today);
         TodayCashBalance = todayRoz.Count > 0 ? todayRoz[^1].Baqaya : opening;
 
-        var customers = await _customerRepo.GetAllAsync();
-        TotalCustomers = customers.Count;
+        TotalCustomers = await _customerRepo.GetCountAsync();
 
-        var todayReg = await _registerRepo.SearchAsync(null, today, today);
-        TodayEntriesCount = todayRoz.Count + todayReg.Count;
+        var todayRegCount = await _registerRepo.GetEntryCountByDateAsync(today);
+        TodayEntriesCount = todayRoz.Count + todayRegCount;
 
         _allParties = await _registerRepo.GetPartiesAsync();
-        _allRegisterEntries = await _registerRepo.SearchAsync(null);
-        RecalculatePartySummary();
+        await RecalculatePartySummaryAsync();
     }
 
     [RelayCommand]
-    private void SetPartySummaryPeriod(string period)
+    private async Task SetPartySummaryPeriodAsync(string period)
     {
         if (period != "CustomDate")
         {
             SelectedSummaryDate = null;
         }
         PartySummaryPeriod = period;
-        RecalculatePartySummary();
+        await RecalculatePartySummaryAsync();
     }
 
     partial void OnSelectedSummaryDateChanged(DateTime? value)
@@ -103,32 +100,24 @@ public partial class DashboardViewModel : ViewModelBase
         if (value.HasValue)
         {
             PartySummaryPeriod = "CustomDate";
-            RecalculatePartySummary();
+            _ = RecalculatePartySummaryAsync();
         }
     }
 
-    private void RecalculatePartySummary()
+    private async Task RecalculatePartySummaryAsync()
     {
         var today = DateTime.Today;
-        IEnumerable<HisaabRegisterEntry> filtered = PartySummaryPeriod switch
+        (DateTime? from, DateTime? to) = PartySummaryPeriod switch
         {
-            "Today" => _allRegisterEntries.Where(e => e.Date.Date == today),
-            "7Days" => _allRegisterEntries.Where(e => e.Date.Date >= today.AddDays(-6) && e.Date.Date <= today),
-            "Monthly" => _allRegisterEntries.Where(e => e.Date.Year == today.Year && e.Date.Month == today.Month),
-            "CustomDate" when SelectedSummaryDate.HasValue => _allRegisterEntries.Where(e => e.Date.Date == SelectedSummaryDate.Value.Date),
-            _ => _allRegisterEntries
+            "Today" => (today, today),
+            "7Days" => (today.AddDays(-6), today),
+            "Monthly" => (new DateTime(today.Year, today.Month, 1), new DateTime(today.Year, today.Month, DateTime.DaysInMonth(today.Year, today.Month))),
+            "CustomDate" when SelectedSummaryDate.HasValue => (SelectedSummaryDate.Value.Date, SelectedSummaryDate.Value.Date),
+            _ => ((DateTime?)null, (DateTime?)null)
         };
 
-        var grouped = filtered
-            .Where(e => e.PartyId.HasValue)
-            .GroupBy(e => e.PartyId!.Value)
-            .ToDictionary(
-                g => g.Key,
-                g => (
-                    Count: g.Count(),
-                    Baqaya: g.Sum(x => x.Baqaya),
-                    Dirham: g.Sum(x => x.Dirham),
-                    Pkr: g.Sum(x => x.Pkr)));
+        var statsList = await _registerRepo.GetPartySummaryStatsAsync(from, to);
+        var grouped = statsList.ToDictionary(s => s.PartyId);
 
         var items = _allParties.Select(p =>
         {
@@ -138,10 +127,10 @@ public partial class DashboardViewModel : ViewModelBase
                 p.Name,
                 p.Currency,
                 p.StartingSerialNo,
-                stats.Count,
-                stats.Baqaya,
-                stats.Dirham,
-                stats.Pkr);
+                stats?.TotalEntries ?? 0,
+                stats?.TotalBaqaya ?? 0m,
+                stats?.TotalDirham ?? 0m,
+                stats?.TotalPkr ?? 0m);
         }).ToList();
 
         PartySummaries = new ObservableCollection<PartySummaryItem>(items);

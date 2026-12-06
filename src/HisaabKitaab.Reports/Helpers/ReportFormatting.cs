@@ -43,7 +43,10 @@ public static class ReportFormatting
 
     public static string FormatDate(DateTime date, bool useUrduNumerals)
     {
-        var text = date.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture);
+        var day = date.ToString("dd", CultureInfo.InvariantCulture);
+        var month = date.ToString("MM", CultureInfo.InvariantCulture);
+        var year = date.ToString("yyyy", CultureInfo.InvariantCulture);
+        var text = $"\u200E{day}\u200E-\u200E{month}\u200E-\u200E{year}\u200E";
         return useUrduNumerals ? ToUrduNumerals(text) : text;
     }
 

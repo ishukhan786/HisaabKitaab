@@ -107,21 +107,13 @@ public class HisaabRegisterReportService : IHisaabRegisterReportService
                             row.RelativeItem().AlignBottom().AlignRight().Text($"پارٹی: {partyDisplay}")
                                 .FontSize(11).SemiBold().FontColor("#0F172A");
 
-                            // Center: Title + Date below it
-                            row.RelativeItem().AlignCenter().Column(center =>
-                            {
-                                center.Item().AlignCenter().Text("بائی پاس آرڈر لسٹ").FontSize(18).Bold().FontColor(PrimaryHex);
-                                center.Item().AlignCenter().Text($"تاریخ: {dateRangeText}").FontSize(10).SemiBold().FontColor("#475569");
-                            });
+                            // Center: Title
+                            row.RelativeItem().AlignCenter().AlignBottom()
+                                .Text("بائی پاس آرڈر لسٹ").FontSize(18).Bold().FontColor(PrimaryHex);
 
-                            // Left side (last item in RTL): Page No
-                            row.RelativeItem().AlignBottom().AlignLeft().Text(text =>
-                            {
-                                text.Span("صفحہ ").FontSize(10).SemiBold().FontColor("#334155");
-                                text.CurrentPageNumber().FontSize(10).SemiBold().FontColor(PrimaryHex);
-                                text.Span(" از ").FontSize(10).SemiBold().FontColor("#334155");
-                                text.TotalPages().FontSize(10).SemiBold().FontColor(PrimaryHex);
-                            });
+                            // Left side (last item in RTL): Date
+                            row.RelativeItem().AlignBottom().AlignLeft()
+                                .Text($"تاریخ: {dateRangeText}").FontSize(10.5f).SemiBold().FontColor("#334155");
                         });
                         col.Item().PaddingTop(6).BorderBottom(2).BorderColor(GoldHex);
                     });

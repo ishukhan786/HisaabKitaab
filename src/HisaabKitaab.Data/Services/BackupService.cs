@@ -148,7 +148,7 @@ public class BackupService : IBackupService
     {
         try
         {
-            using var connection = new SqliteConnection($"Data Source={path};Mode=ReadOnly");
+            using var connection = new SqliteConnection($"Data Source={path};Mode=ReadOnly;Pooling=False");
             connection.Open();
 
             using (var integrity = connection.CreateCommand())
@@ -181,8 +181,8 @@ public class BackupService : IBackupService
     {
         if (!File.Exists(sourcePath)) return;
 
-        using var source = new SqliteConnection($"Data Source={sourcePath}");
-        using var destination = new SqliteConnection($"Data Source={destinationPath}");
+        using var source = new SqliteConnection($"Data Source={sourcePath};Pooling=False");
+        using var destination = new SqliteConnection($"Data Source={destinationPath};Pooling=False");
         source.Open();
         destination.Open();
         source.BackupDatabase(destination);

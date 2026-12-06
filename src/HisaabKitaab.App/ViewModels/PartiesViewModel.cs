@@ -30,7 +30,6 @@ public partial class PartiesViewModel : ViewModelBase
     private readonly INavigationService _navigationService;
     private readonly IToastService _toast;
     private IReadOnlyList<HisaabParty> _allParties = Array.Empty<HisaabParty>();
-    private IReadOnlyList<HisaabRegisterEntry> _allEntries = Array.Empty<HisaabRegisterEntry>();
 
     public LocalizationService Loc { get; }
 
@@ -87,19 +86,18 @@ public partial class PartiesViewModel : ViewModelBase
     public async Task LoadAsync()
     {
         _allParties = await _registerRepo.GetPartiesAsync();
-        _allEntries = await _registerRepo.SearchAsync(null);
-        RecalculateSummary();
+        await RecalculateSummaryAsync();
     }
 
     [RelayCommand]
-    private void SetPeriod(string period)
+    private async Task SetPeriodAsync(string period)
     {
         if (period != "CustomDate")
         {
             SelectedSummaryDate = null;
         }
         SelectedPeriod = period;
-        RecalculateSummary();
+        await RecalculateSummaryAsync();
     }
 
     partial void OnSelectedSummaryDateChanged(DateTime? value)
@@ -107,32 +105,24 @@ public partial class PartiesViewModel : ViewModelBase
         if (value.HasValue)
         {
             SelectedPeriod = "CustomDate";
-            RecalculateSummary();
+            _ = RecalculateSummaryAsync();
         }
     }
 
-    private void RecalculateSummary()
+    private async Task RecalculateSummaryAsync()
     {
         var today = DateTime.Today;
-        IEnumerable<HisaabRegisterEntry> filtered = SelectedPeriod switch
+        (DateTime? from, DateTime? to) = SelectedPeriod switch
         {
-            "Today" => _allEntries.Where(e => e.Date.Date == today),
-            "7Days" => _allEntries.Where(e => e.Date.Date >= today.AddDays(-6) && e.Date.Date <= today),
-            "Monthly" => _allEntries.Where(e => e.Date.Year == today.Year && e.Date.Month == today.Month),
-            "CustomDate" when SelectedSummaryDate.HasValue => _allEntries.Where(e => e.Date.Date == SelectedSummaryDate.Value.Date),
-            _ => _allEntries
+            "Today" => (today, today),
+            "7Days" => (today.AddDays(-6), today),
+            "Monthly" => (new DateTime(today.Year, today.Month, 1), new DateTime(today.Year, today.Month, DateTime.DaysInMonth(today.Year, today.Month))),
+            "CustomDate" when SelectedSummaryDate.HasValue => (SelectedSummaryDate.Value.Date, SelectedSummaryDate.Value.Date),
+            _ => ((DateTime?)null, (DateTime?)null)
         };
 
-        var grouped = filtered
-            .Where(e => e.PartyId.HasValue)
-            .GroupBy(e => e.PartyId!.Value)
-            .ToDictionary(
-                g => g.Key,
-                g => (
-                    Count: g.Count(),
-                    Baqaya: g.Sum(x => x.Baqaya),
-                    Dirham: g.Sum(x => x.Dirham),
-                    Pkr: g.Sum(x => x.Pkr)));
+        var statsList = await _registerRepo.GetPartySummaryStatsAsync(from, to);
+        var grouped = statsList.ToDictionary(s => s.PartyId);
 
         var items = _allParties.Select(p =>
         {
@@ -142,10 +132,10 @@ public partial class PartiesViewModel : ViewModelBase
                 p.Name,
                 p.Currency,
                 p.StartingSerialNo,
-                stats.Count,
-                stats.Baqaya,
-                stats.Dirham,
-                stats.Pkr);
+                stats?.TotalEntries ?? 0,
+                stats?.TotalBaqaya ?? 0m,
+                stats?.TotalDirham ?? 0m,
+                stats?.TotalPkr ?? 0m);
         }).ToList();
 
         Parties = new ObservableCollection<PartySummaryItem>(items);

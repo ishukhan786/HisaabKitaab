@@ -268,6 +268,90 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- Google Drive Cloud Backup Card -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,14">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,10,0">
+                                    <ui:SymbolIcon Symbol="Cloud24" FontSize="19" Foreground="{DynamicResource PrimaryBrush}" />
+                                </Border>
+                                <TextBlock Text="گوگل ڈرائیو کلاؤڈ بیک اپ (Google Drive)" FontSize="15.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="10,8"
+                                    Margin="0,0,0,8">
+                                <TextBlock Text="{Binding GoogleDriveStatusText}"
+                                           FontSize="12.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           TextWrapping="Wrap" />
+                            </Border>
+
+                            <Border Background="{DynamicResource PrimarySoftBrush}"
+                                    BorderBrush="{DynamicResource PrimaryBrush}"
+                                    BorderThickness="0.8"
+                                    CornerRadius="8"
+                                    Padding="10,7"
+                                    Margin="0,0,0,12">
+                                <TextBlock Text="{Binding GoogleDriveLastBackupText}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryBrush}" />
+                            </Border>
+
+                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="12,10"
+                                    Margin="0,0,0,12">
+                                <CheckBox Content="ایپ بند کرتے وقت خودکار گوگل ڈرائیو بیک اپ"
+                                          IsChecked="{Binding GoogleDriveAutoBackup}"
+                                          IsEnabled="{Binding IsGoogleDriveConnected}"
+                                          FontWeight="SemiBold" />
+                            </Border>
+
+                            <UniformGrid Columns="2" Margin="0,0,0,8">
+                                <ui:Button Content="Google سے منسلک کریں"
+                                           Icon="{ui:SymbolIcon Checkmark24}"
+                                           Appearance="Primary"
+                                           Command="{Binding ConnectGoogleDriveCommand}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="0,0,4,0"
+                                           Padding="10,9" />
+                                <ui:Button Content="منقطع کریں"
+                                           Icon="{ui:SymbolIcon Dismiss24}"
+                                           Command="{Binding DisconnectGoogleDriveCommand}"
+                                           IsEnabled="{Binding IsGoogleDriveConnected}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="4,0,0,0"
+                                           Padding="10,9" />
+                            </UniformGrid>
+
+                            <UniformGrid Columns="2">
+                                <ui:Button Content="ابھی کلاؤڈ بیک اپ کریں"
+                                           Icon="{ui:SymbolIcon ArrowExport24}"
+                                           Appearance="Primary"
+                                           Command="{Binding UploadToGoogleDriveCommand}"
+                                           IsEnabled="{Binding IsGoogleDriveConnected}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="0,0,4,0"
+                                           Padding="10,9" />
+                                <ui:Button Content="کلاؤڈ سے بحال کریں"
+                                           Icon="{ui:SymbolIcon ArrowImport24}"
+                                           Command="{Binding RestoreFromGoogleDriveCommand}"
+                                           IsEnabled="{Binding IsGoogleDriveConnected}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="4,0,0,0"
+                                           Padding="10,9" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
             </Grid>
         </StackPanel>

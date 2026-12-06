@@ -19,6 +19,7 @@ public partial class PrintPreviewWindow : Window
 
     private bool _isLandscape = true;
     private float _fontSize = 9.0f;
+    private int _renderVersion;
 
     public static readonly DependencyProperty PageMaxWidthProperty =
         DependencyProperty.Register(nameof(PageMaxWidth), typeof(double), typeof(PrintPreviewWindow), new PropertyMetadata(980d));
@@ -72,26 +73,38 @@ public partial class PrintPreviewWindow : Window
         LoadPreview();
     }
 
-    private void LoadPreview()
+    private async void LoadPreview()
     {
-        PageMaxWidth = _isLandscape ? 980 : 680;
-        BtnLandscape.Appearance = _isLandscape ? ControlAppearance.Primary : ControlAppearance.Secondary;
-        BtnPortrait.Appearance = _isLandscape ? ControlAppearance.Secondary : ControlAppearance.Primary;
+        var version = System.Threading.Interlocked.Increment(ref _renderVersion);
+        var isLandscape = _isLandscape;
 
-        var imageBytesList = _renderImages(_isLandscape);
-        var bitmaps = new List<BitmapImage>(imageBytesList.Count);
+        PageMaxWidth = isLandscape ? 980 : 680;
+        BtnLandscape.Appearance = isLandscape ? ControlAppearance.Primary : ControlAppearance.Secondary;
+        BtnPortrait.Appearance = isLandscape ? ControlAppearance.Secondary : ControlAppearance.Primary;
+        PageCountText.Text = "...";
 
-        foreach (var bytes in imageBytesList)
+        var bitmaps = await Task.Run(() =>
         {
-            using var ms = new MemoryStream(bytes);
-            var bmp = new BitmapImage();
-            bmp.BeginInit();
-            bmp.CacheOption = BitmapCacheOption.OnLoad;
-            bmp.StreamSource = ms;
-            bmp.EndInit();
-            bmp.Freeze();
-            bitmaps.Add(bmp);
-        }
+            var imageBytesList = _renderImages(isLandscape);
+            var list = new List<BitmapImage>(imageBytesList.Count);
+
+            foreach (var bytes in imageBytesList)
+            {
+                using var ms = new MemoryStream(bytes);
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.StreamSource = ms;
+                bmp.EndInit();
+                bmp.Freeze();
+                list.Add(bmp);
+            }
+
+            return list;
+        });
+
+        if (version != _renderVersion)
+            return;
 
         PagesItemsControl.ItemsSource = bitmaps;
         PageCountText.Text = $"{_loc.GetString("LabelTotalPages")} {bitmaps.Count}";

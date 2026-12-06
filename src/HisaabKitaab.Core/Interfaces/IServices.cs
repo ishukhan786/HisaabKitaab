@@ -54,3 +54,30 @@ public interface IBackupService
     Task ImportPortableBackupAsync(string sourceHkBackupPath, CancellationToken cancellationToken = default);
     Task<DateTime?> GetLastBackupTimeAsync(CancellationToken cancellationToken = default);
 }
+
+public sealed record GoogleDriveStatus(
+    bool HasCredentials,
+    bool IsConnected,
+    string? ConnectedEmail,
+    bool AutoBackupEnabled,
+    DateTime? LastCloudBackupLocal);
+
+public sealed record GoogleDriveBackupFile(
+    string FileId,
+    string Name,
+    DateTime? ModifiedTimeLocal,
+    long SizeBytes);
+
+public interface IGoogleDriveBackupService
+{
+    GoogleDriveStatus GetStatus();
+    Task ImportCredentialsFileAsync(string jsonFilePath, CancellationToken cancellationToken = default);
+    Task<GoogleDriveStatus> ConnectAsync(CancellationToken cancellationToken = default);
+    Task DisconnectAsync(CancellationToken cancellationToken = default);
+    void SetAutoBackupEnabled(bool enabled);
+    Task<string> UploadBackupNowAsync(CancellationToken cancellationToken = default);
+    Task TryAutoBackupOnExitAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<GoogleDriveBackupFile>> ListBackupsAsync(CancellationToken cancellationToken = default);
+    Task RestoreLatestBackupAsync(CancellationToken cancellationToken = default);
+    Task RestoreBackupByIdAsync(string fileId, CancellationToken cancellationToken = default);
+}

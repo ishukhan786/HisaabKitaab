@@ -159,9 +159,26 @@ public partial class CustomersKhataViewModel : ViewModelBase
         }
     }
 
+    private CancellationTokenSource? _searchDebounceCts;
+
     partial void OnSearchQueryChanged(string value)
     {
-        _ = LoadCustomersAsync();
+        _searchDebounceCts?.Cancel();
+        _searchDebounceCts?.Dispose();
+        var cts = new CancellationTokenSource();
+        _searchDebounceCts = cts;
+        _ = DebouncedSearchCustomersAsync(cts.Token);
+    }
+
+    private async Task DebouncedSearchCustomersAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(180, token);
+            if (!token.IsCancellationRequested)
+                await LoadCustomersAsync();
+        }
+        catch (TaskCanceledException) { }
     }
 
     partial void OnSelectedCustomerChanged(Customer? value)

@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System.Globalization;
+using System.IO;
+using System.Threading;
 using System.Windows;
 using System.Windows.Markup;
 using System.Windows.Threading;
@@ -22,6 +24,15 @@ public partial class App : Application
 
     protected override async void OnStartup(StartupEventArgs e)
     {
+        var appCulture = (CultureInfo)CultureInfo.GetCultureInfo("ur-PK").Clone();
+        appCulture.DateTimeFormat.ShortDatePattern = "dd-MM-yyyy";
+        appCulture.DateTimeFormat.LongDatePattern = "dd-MM-yyyy";
+        appCulture.DateTimeFormat.DateSeparator = "-";
+        CultureInfo.DefaultThreadCurrentCulture = appCulture;
+        CultureInfo.DefaultThreadCurrentUICulture = appCulture;
+        Thread.CurrentThread.CurrentCulture = appCulture;
+        Thread.CurrentThread.CurrentUICulture = appCulture;
+
         base.OnStartup(e);
 
         FrameworkElement.LanguageProperty.OverrideMetadata(
@@ -121,6 +132,9 @@ public partial class App : Application
                 using var scope = _host.Services.CreateScope();
                 var backupService = scope.ServiceProvider.GetRequiredService<IBackupService>();
                 await backupService.RunDailyExitBackupAsync();
+
+                var googleDriveService = scope.ServiceProvider.GetRequiredService<IGoogleDriveBackupService>();
+                await googleDriveService.TryAutoBackupOnExitAsync();
             }
             catch (Exception ex)
             {

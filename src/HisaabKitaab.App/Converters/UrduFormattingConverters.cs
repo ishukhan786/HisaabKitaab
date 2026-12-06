@@ -8,9 +8,13 @@ namespace HisaabKitaab.App.Converters;
 
 public static class DigitFormatHelper
 {
-    public static bool UseUrduNumerals =>
-        (Application.Current as App)?.Services?.GetService(typeof(ILocalizationService)) is ILocalizationService loc
-        && loc.UseUrduNumerals;
+    private static volatile bool _useUrduNumerals;
+
+    public static bool UseUrduNumerals
+    {
+        get => _useUrduNumerals;
+        set => _useUrduNumerals = value;
+    }
 }
 
 public class MoneyFormatConverter : IValueConverter
@@ -56,7 +60,10 @@ public class DateFormatConverter : IValueConverter
     {
         if (value is DateTime dt)
         {
-            var text = dt.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture);
+            var day = dt.ToString("dd", CultureInfo.InvariantCulture);
+            var month = dt.ToString("MM", CultureInfo.InvariantCulture);
+            var year = dt.ToString("yyyy", CultureInfo.InvariantCulture);
+            var text = $"\u200E{day}\u200E-\u200E{month}\u200E-\u200E{year}\u200E";
             return DigitFormatHelper.UseUrduNumerals ? LocalizationService.ToUrduNumerals(text) : text;
         }
         return string.Empty;
@@ -66,10 +73,10 @@ public class DateFormatConverter : IValueConverter
     {
         if (value is string s)
         {
-            var normalized = MoneyFormatConverter.NormalizeDigits(s.Trim());
-            if (DateTime.TryParseExact(normalized, ["dd-MM-yyyy", "dd/MM/yyyy"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+            var normalized = MoneyFormatConverter.NormalizeDigits(s.Replace("\u200E", string.Empty).Trim());
+            if (DateTime.TryParseExact(normalized, ["dd-MM-yyyy", "d-M-yyyy", "dd/MM/yyyy", "d/M/yyyy", "dd.MM.yyyy", "d.M.yyyy"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
                 return dt;
-            if (DateTime.TryParse(normalized, CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+            if (DateTime.TryParse(normalized, CultureInfo.GetCultureInfo("ur-PK"), DateTimeStyles.None, out dt))
                 return dt;
         }
         return DateTime.Today;

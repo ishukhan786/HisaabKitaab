@@ -50,6 +50,11 @@
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrushSubtle}" />
         <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource BorderBrushSubtle}" />
         <Setter Property="RowBackground" Value="Transparent" />
+        <Setter Property="EnableRowVirtualization" Value="True" />
+        <Setter Property="EnableColumnVirtualization" Value="True" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
     </Style>
 
     <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">

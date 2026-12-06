@@ -1,3 +1,4 @@
+using System.Data;
 using HisaabKitaab.Core.Entities;
 using HisaabKitaab.Core.Helpers;
 using HisaabKitaab.Core.Interfaces;
@@ -82,6 +83,75 @@ public class HisaabRegisterRepository : RepositoryBase<HisaabRegisterEntry>, IHi
         return list;
     }
 
+    public async Task<int> GetEntryCountByDateAsync(DateTime date, CancellationToken cancellationToken = default)
+    {
+        var d = date.Date;
+        return await Context.HisaabRegisterEntries
+            .Where(e => e.Date == d)
+            .CountAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<PartySummaryStats>> GetPartySummaryStatsAsync(
+        DateTime? from = null, DateTime? to = null, CancellationToken cancellationToken = default)
+    {
+        var conn = Context.Database.GetDbConnection();
+        var shouldClose = conn.State != ConnectionState.Open;
+        if (shouldClose) await conn.OpenAsync(cancellationToken);
+
+        try
+        {
+            using var cmd = conn.CreateCommand();
+            var sql = """
+                SELECT PartyId,
+                       COUNT(*) AS TotalEntries,
+                       COALESCE(SUM(CAST(Baqaya AS REAL)), 0) AS TotalBaqaya,
+                       COALESCE(SUM(CAST(Dirham AS REAL)), 0) AS TotalDirham,
+                       COALESCE(SUM(CAST(Pkr AS REAL)), 0) AS TotalPkr
+                FROM HisaabRegisterEntries
+                WHERE IsDeleted = 0 AND PartyId IS NOT NULL
+                """;
+
+            if (from.HasValue)
+            {
+                sql += " AND Date >= @from";
+                var pFrom = cmd.CreateParameter();
+                pFrom.ParameterName = "@from";
+                pFrom.Value = from.Value.Date.ToString("yyyy-MM-dd 00:00:00");
+                cmd.Parameters.Add(pFrom);
+            }
+
+            if (to.HasValue)
+            {
+                sql += " AND Date <= @to";
+                var pTo = cmd.CreateParameter();
+                pTo.ParameterName = "@to";
+                pTo.Value = to.Value.Date.ToString("yyyy-MM-dd 23:59:59.9999999");
+                cmd.Parameters.Add(pTo);
+            }
+
+            sql += " GROUP BY PartyId;";
+            cmd.CommandText = sql;
+
+            var results = new List<PartySummaryStats>();
+            using var reader = await cmd.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                results.Add(new PartySummaryStats(
+                    PartyId: reader.GetInt32(0),
+                    TotalEntries: reader.GetInt32(1),
+                    TotalBaqaya: Math.Round(Convert.ToDecimal(reader.GetDouble(2)), 2),
+                    TotalDirham: Math.Round(Convert.ToDecimal(reader.GetDouble(3)), 2),
+                    TotalPkr: Math.Round(Convert.ToDecimal(reader.GetDouble(4)), 2)));
+            }
+
+            return results;
+        }
+        finally
+        {
+            if (shouldClose) await conn.CloseAsync();
+        }
+    }
+
     public async Task<int> GetNextSerialNoAsync(int? partyId = null, CancellationToken cancellationToken = default)
     {
         var startNo = await GetStartingSerialNoAsync(partyId, cancellationToken);
@@ -98,31 +168,77 @@ public class HisaabRegisterRepository : RepositoryBase<HisaabRegisterEntry>, IHi
     public async Task ResequencePartySerialsAsync(int? partyId = null, CancellationToken cancellationToken = default)
     {
         var startNo = await GetStartingSerialNoAsync(partyId, cancellationToken);
-        var q = Context.HisaabRegisterEntries.AsQueryable();
-        if (partyId.HasValue)
-            q = q.Where(e => e.PartyId == partyId.Value);
-        else
-            q = q.Where(e => e.PartyId == null);
+        var conn = Context.Database.GetDbConnection();
+        var shouldClose = conn.State != ConnectionState.Open;
+        if (shouldClose) await conn.OpenAsync(cancellationToken);
 
-        var entries = await q
-            .OrderBy(e => e.SerialNo)
-            .ThenBy(e => e.Id)
-            .ToListAsync(cancellationToken);
-
-        var expectedSerial = startNo;
-        var changed = false;
-        foreach (var entry in entries)
+        try
         {
-            if (entry.SerialNo != expectedSerial)
-            {
-                entry.SerialNo = expectedSerial;
-                changed = true;
-            }
-            expectedSerial++;
-        }
+            var partyClause = partyId.HasValue ? "PartyId = @partyId" : "PartyId IS NULL";
 
-        if (changed)
-            await Context.SaveChangesAsync(cancellationToken);
+            // Fast O(log N) / index check: skip update completely if serials are already continuous
+            using (var checkCmd = conn.CreateCommand())
+            {
+                checkCmd.CommandText = $"""
+                    SELECT COUNT(*), COUNT(DISTINCT SerialNo), COALESCE(MIN(SerialNo), 0), COALESCE(MAX(SerialNo), 0)
+                    FROM HisaabRegisterEntries
+                    WHERE IsDeleted = 0 AND {partyClause};
+                    """;
+                if (partyId.HasValue)
+                {
+                    var p = checkCmd.CreateParameter();
+                    p.ParameterName = "@partyId";
+                    p.Value = partyId.Value;
+                    checkCmd.Parameters.Add(p);
+                }
+
+                using var reader = await checkCmd.ExecuteReaderAsync(cancellationToken);
+                if (await reader.ReadAsync(cancellationToken))
+                {
+                    var count = reader.GetInt32(0);
+                    var distinctCount = reader.GetInt32(1);
+                    var minSerial = reader.GetInt32(2);
+                    var maxSerial = reader.GetInt32(3);
+
+                    if (count == 0 || (distinctCount == count && minSerial == startNo && maxSerial == startNo + count - 1))
+                        return;
+                }
+            }
+
+            // SQL-side resequencing: zero EF Core entity tracking, handles 100k+ rows in milliseconds
+            using var updateCmd = conn.CreateCommand();
+            updateCmd.CommandText = $"""
+                UPDATE HisaabRegisterEntries
+                SET SerialNo = ranked.NewSerial
+                FROM (
+                    SELECT Id, (@startNo - 1) + ROW_NUMBER() OVER (ORDER BY SerialNo, Id) AS NewSerial
+                    FROM HisaabRegisterEntries
+                    WHERE IsDeleted = 0 AND {partyClause}
+                ) AS ranked
+                WHERE HisaabRegisterEntries.Id = ranked.Id
+                  AND HisaabRegisterEntries.SerialNo != ranked.NewSerial;
+                """;
+
+            var pStart = updateCmd.CreateParameter();
+            pStart.ParameterName = "@startNo";
+            pStart.Value = startNo;
+            updateCmd.Parameters.Add(pStart);
+
+            if (partyId.HasValue)
+            {
+                var pParty = updateCmd.CreateParameter();
+                pParty.ParameterName = "@partyId";
+                pParty.Value = partyId.Value;
+                updateCmd.Parameters.Add(pParty);
+            }
+
+            await updateCmd.ExecuteNonQueryAsync(cancellationToken);
+            Context.ChangeTracker.Clear();
+        }
+        finally
+        {
+            if (shouldClose) await conn.CloseAsync();
+        }
     }
 
     public override async Task SoftDeleteAsync(int id, string? summary = null, CancellationToken cancellationToken = default)

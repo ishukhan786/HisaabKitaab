@@ -24,6 +24,9 @@ public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
         return $"{year}-{seq.LastNumber:D3}";
     }
 
+    public async Task<int> GetCountAsync(CancellationToken cancellationToken = default)
+        => await Context.Customers.CountAsync(cancellationToken);
+
     public async Task<IReadOnlyList<Customer>> SearchAsync(string? query, CancellationToken cancellationToken = default)
     {
         var all = await Context.Customers.AsNoTracking().ToListAsync(cancellationToken);

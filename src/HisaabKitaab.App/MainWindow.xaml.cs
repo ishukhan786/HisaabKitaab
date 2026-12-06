@@ -34,8 +34,8 @@ public partial class MainWindow : Window
         if (e.PropertyName != nameof(MainWindowViewModel.CurrentViewModel)) return;
 
         var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
-        var fade = new DoubleAnimation(0.25, 1.0, TimeSpan.FromMilliseconds(220)) { EasingFunction = ease };
-        var slide = new DoubleAnimation(-14, 0, TimeSpan.FromMilliseconds(220)) { EasingFunction = ease };
+        var fade = new DoubleAnimation(0.35, 1.0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease };
+        var slide = new DoubleAnimation(-10, 0, TimeSpan.FromMilliseconds(130)) { EasingFunction = ease };
 
         PageHost.BeginAnimation(OpacityProperty, fade);
         PageSlideTransform.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, slide);

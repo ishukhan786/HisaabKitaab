@@ -15,6 +15,7 @@ public partial class SettingsViewModel : ViewModelBase
 {
     private readonly ISettingsService _settingsService;
     private readonly IBackupService _backupService;
+    private readonly IGoogleDriveBackupService _googleDriveService;
     private readonly IExcelExportService _excelExport;
     private readonly IThemeService _themeService;
     private readonly IToastService _toast;
@@ -38,16 +39,24 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty] private string _newPassword = string.Empty;
     [ObservableProperty] private string _confirmPassword = string.Empty;
     [ObservableProperty] private string _lastBackupText = string.Empty;
+    [ObservableProperty] private bool _hasGoogleDriveCredentials;
+    [ObservableProperty] private bool _isGoogleDriveConnected;
+    [ObservableProperty] private bool _googleDriveAutoBackup;
+    [ObservableProperty] private bool _isGoogleDriveBusy;
+    [ObservableProperty] private string _googleDriveStatusText = string.Empty;
+    [ObservableProperty] private string _googleDriveLastBackupText = string.Empty;
+    private bool _isLoadingGoogleDriveStatus;
     private int _backupOperationInProgress;
 
     public string AppVersion { get; } =
-        $"ورژن {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.2.0"}";
+        $"ورژن {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.3.0"}";
 
     public string DatabasePath => _backupService.DatabasePath;
 
     public SettingsViewModel(
         ISettingsService settingsService,
         IBackupService backupService,
+        IGoogleDriveBackupService googleDriveService,
         IExcelExportService excelExport,
         ILocalizationService localizationService,
         IThemeService themeService,
@@ -55,6 +64,7 @@ public partial class SettingsViewModel : ViewModelBase
     {
         _settingsService = settingsService;
         _backupService = backupService;
+        _googleDriveService = googleDriveService;
         _excelExport = excelExport;
         Loc = (LocalizationService)localizationService;
         _themeService = themeService;
@@ -79,6 +89,37 @@ public partial class SettingsViewModel : ViewModelBase
         IsPasswordEnabled = s.IsPasswordEnabled;
         Username = s.Username ?? string.Empty;
         await RefreshLastBackupTextAsync();
+        RefreshGoogleDriveStatus();
+    }
+
+    private void RefreshGoogleDriveStatus()
+    {
+        _isLoadingGoogleDriveStatus = true;
+        try
+        {
+            var status = _googleDriveService.GetStatus();
+            HasGoogleDriveCredentials = status.HasCredentials;
+            IsGoogleDriveConnected = status.IsConnected;
+            GoogleDriveAutoBackup = status.AutoBackupEnabled;
+
+            GoogleDriveStatusText = status.IsConnected
+                ? $"منسلک اکاؤنٹ: {status.ConnectedEmail}"
+                : "گوگل ڈرائیو منسلک نہیں ہے (اپنا Gmail سائن ان کریں)";
+
+            GoogleDriveLastBackupText = status.LastCloudBackupLocal.HasValue
+                ? $"آخری کلاؤڈ بیک اپ: {status.LastCloudBackupLocal.Value:dd-MM-yyyy  hh:mm tt}"
+                : "آخری کلاؤڈ بیک اپ: ابھی تک نہیں ہوا";
+        }
+        finally
+        {
+            _isLoadingGoogleDriveStatus = false;
+        }
+    }
+
+    partial void OnGoogleDriveAutoBackupChanged(bool value)
+    {
+        if (_isLoadingGoogleDriveStatus) return;
+        _googleDriveService.SetAutoBackupEnabled(value);
     }
 
     private async Task RefreshLastBackupTextAsync()
@@ -273,6 +314,99 @@ public partial class SettingsViewModel : ViewModelBase
             _toast.ShowSuccess(Loc.GetString("MsgExcelSuccess"));
         }
         finally { EndBackupOperation(); }
+    }
+
+    [RelayCommand]
+    private async Task ConnectGoogleDriveAsync()
+    {
+        if (IsGoogleDriveBusy) return;
+        IsGoogleDriveBusy = true;
+        try
+        {
+            var status = await _googleDriveService.ConnectAsync();
+            RefreshGoogleDriveStatus();
+            _toast.ShowSuccess($"گوگل ڈرائیو منسلک ہو گیا: {status.ConnectedEmail}");
+        }
+        catch (Exception ex)
+        {
+            _toast.ShowError($"گوگل ڈرائیو سائن ان ناکام: {ex.Message}");
+        }
+        finally
+        {
+            IsGoogleDriveBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task DisconnectGoogleDriveAsync()
+    {
+        if (IsGoogleDriveBusy) return;
+        IsGoogleDriveBusy = true;
+        try
+        {
+            await _googleDriveService.DisconnectAsync();
+            RefreshGoogleDriveStatus();
+            _toast.ShowInfo("گوگل ڈرائیو منقطع کر دیا گیا۔");
+        }
+        catch (Exception ex)
+        {
+            _toast.ShowError(ex.Message);
+        }
+        finally
+        {
+            IsGoogleDriveBusy = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task UploadToGoogleDriveAsync()
+    {
+        if (IsGoogleDriveBusy || !TryBeginBackupOperation()) return;
+        IsGoogleDriveBusy = true;
+        try
+        {
+            var fileName = await _googleDriveService.UploadBackupNowAsync();
+            RefreshGoogleDriveStatus();
+            _toast.ShowSuccess($"کلاؤڈ بیک اپ مکمل ہو گیا: {fileName}");
+        }
+        catch (Exception ex)
+        {
+            _toast.ShowError($"گوگل ڈرائیو اپ لوڈ ناکام: {ex.Message}");
+        }
+        finally
+        {
+            IsGoogleDriveBusy = false;
+            EndBackupOperation();
+        }
+    }
+
+    [RelayCommand]
+    private async Task RestoreFromGoogleDriveAsync()
+    {
+        if (IsGoogleDriveBusy || !TryBeginBackupOperation()) return;
+
+        var confirm = MessageBox.Show(
+            "کیا آپ واقعی Google Drive کے تازہ ترین بیک اپ سے ڈیٹا بحال کرنا چاہتے ہیں؟ موجودہ ڈیٹا تبدیل ہو جائے گا۔",
+            Loc.GetString("AppTitle"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Warning);
+        if (confirm != MessageBoxResult.Yes) { EndBackupOperation(); return; }
+
+        IsGoogleDriveBusy = true;
+        try
+        {
+            await _googleDriveService.RestoreLatestBackupAsync();
+            RestartAfterRestore();
+        }
+        catch (Exception ex)
+        {
+            _toast.ShowError($"کلاؤڈ بحالی ناکام: {ex.Message}");
+        }
+        finally
+        {
+            IsGoogleDriveBusy = false;
+            EndBackupOperation();
+        }
     }
 
     private bool TryBeginBackupOperation() =>

@@ -17,8 +17,17 @@ public class LocalizationService : ILocalizationService, INotifyPropertyChanged
         new("HisaabKitaab.App.Resources.Strings", typeof(LocalizationService).Assembly);
 
     private readonly CultureInfo _culture;
+    private bool _useUrduNumerals;
 
-    public bool UseUrduNumerals { get; set; }
+    public bool UseUrduNumerals
+    {
+        get => _useUrduNumerals;
+        set
+        {
+            _useUrduNumerals = value;
+            Converters.DigitFormatHelper.UseUrduNumerals = value;
+        }
+    }
     public AppFont CurrentFont { get; private set; } = AppFont.Nastaliq;
 
     public event EventHandler? FormattingChanged;
@@ -76,7 +85,10 @@ public class LocalizationService : ILocalizationService, INotifyPropertyChanged
 
     public string FormatDate(DateTime date)
     {
-        var text = date.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture);
+        var day = date.ToString("dd", CultureInfo.InvariantCulture);
+        var month = date.ToString("MM", CultureInfo.InvariantCulture);
+        var year = date.ToString("yyyy", CultureInfo.InvariantCulture);
+        var text = $"\u200E{day}\u200E-\u200E{month}\u200E-\u200E{year}\u200E";
         return UseUrduNumerals ? ToUrduNumerals(text) : text;
     }
 

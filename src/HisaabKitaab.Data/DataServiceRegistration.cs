@@ -19,6 +19,7 @@ public static class DataServiceRegistration
         services.AddScoped<IHisaabRegisterRepository, HisaabRegisterRepository>();
         services.AddScoped<ISettingsService, SettingsService>();
         services.AddScoped<IBackupService, BackupService>();
+        services.AddScoped<IGoogleDriveBackupService, GoogleDriveBackupService>();
 
         return services;
     }

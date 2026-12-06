@@ -14,6 +14,12 @@ dotnet publish "$root\src\HisaabKitaab.App\HisaabKitaab.App.csproj" `
     -p:PublishSingleFile=false `
     -o $publishDir
 
+$gdriveCredSource = Join-Path $env:APPDATA "HisaabKitaab\google_drive_credentials.json"
+if (Test-Path $gdriveCredSource) {
+    Copy-Item $gdriveCredSource (Join-Path $publishDir "google_drive_credentials.json") -Force
+    Write-Host "Bundled google_drive_credentials.json into publish output." -ForegroundColor Green
+}
+
 $isccCandidates = @(
     "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
     "${env:ProgramFiles}\Inno Setup 6\ISCC.exe",
