@@ -1,0 +1,92 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="PrimaryColor">#0D6E66</Color>
+    <Color x:Key="PrimaryHoverColor">#0A5852</Color>
+    <Color x:Key="AccentGoldColor">#C89314</Color>
+    <Color x:Key="AppBackgroundColor">#F4F7F6</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceAltColor">#EDF3F1</Color>
+    <Color x:Key="NavRailBackgroundColor">#0A4641</Color>
+    <Color x:Key="BorderColor">#DCE5E2</Color>
+    <Color x:Key="TextPrimaryColor">#16222F</Color>
+    <Color x:Key="TextSecondaryColor">#4B5E6D</Color>
+    <Color x:Key="JamaColor">#15803D</Color>
+    <Color x:Key="BanamColor">#B91C1C</Color>
+    <Color x:Key="ZebraRowColor">#F7FAF9</Color>
+    <Color x:Key="HoverRowColor">#E8F6F2</Color>
+    <Color x:Key="ActiveCellColor">#D1F0E8</Color>
+    <Color x:Key="ScrollThumbColor">#C2D0CC</Color>
+
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}" />
+    <SolidColorBrush x:Key="TableHeaderBrush" Color="#0F766E" />
+    <SolidColorBrush x:Key="PrimaryHoverBrush" Color="{StaticResource PrimaryHoverColor}" />
+    <SolidColorBrush x:Key="AccentGoldBrush" Color="{StaticResource AccentGoldColor}" />
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}" />
+    <SolidColorBrush x:Key="NavRailBackgroundBrush" Color="{StaticResource NavRailBackgroundColor}" />
+    <SolidColorBrush x:Key="BorderBrushSubtle" Color="{StaticResource BorderColor}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+    <SolidColorBrush x:Key="JamaBrush" Color="{StaticResource JamaColor}" />
+    <SolidColorBrush x:Key="BanamBrush" Color="{StaticResource BanamColor}" />
+    <SolidColorBrush x:Key="ZebraRowBrush" Color="{StaticResource ZebraRowColor}" />
+    <SolidColorBrush x:Key="HoverRowBrush" Color="{StaticResource HoverRowColor}" />
+    <SolidColorBrush x:Key="ActiveCellBrush" Color="{StaticResource ActiveCellColor}" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="{StaticResource ScrollThumbColor}" />
+
+    <SolidColorBrush x:Key="PrimarySoftBrush" Color="#180F766E" />
+    <SolidColorBrush x:Key="QuickEntryBgBrush" Color="#F0FDFA" />
+    <SolidColorBrush x:Key="GoldSoftBrush" Color="#24D4A017" />
+    <SolidColorBrush x:Key="JamaSoftBrush" Color="#1815803D" />
+    <SolidColorBrush x:Key="BanamSoftBrush" Color="#18B91C1C" />
+
+    <LinearGradientBrush x:Key="NavRailGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#991B1B" Offset="0" />
+        <GradientStop Color="#115E59" Offset="0.6" />
+        <GradientStop Color="#14532D" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeroCardGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#F0FDFA" Offset="0.55" />
+        <GradientStop Color="#E2F6F1" Offset="1" />
+    </LinearGradientBrush>
+
+    <SolidColorBrush x:Key="HeroCardBorderBrush" Color="#B8E4DA" />
+    <SolidColorBrush x:Key="HeroTitleBrush" Color="#0D6E66" />
+    <SolidColorBrush x:Key="HeroSubtitleBrush" Color="#4B5E6D" />
+    <SolidColorBrush x:Key="HeroIconBgBrush" Color="#1A0D6E66" />
+
+    <LinearGradientBrush x:Key="PrimaryButtonGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#14B8A6" Offset="0" />
+        <GradientStop Color="#0F766E" Offset="0.55" />
+        <GradientStop Color="#0B5B55" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PrimaryButtonHoverGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#2DD4BF" Offset="0" />
+        <GradientStop Color="#0D9488" Offset="0.55" />
+        <GradientStop Color="#0F766E" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PrimaryButtonPressedGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0F766E" Offset="0" />
+        <GradientStop Color="#094540" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryButtonBgBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFFF" Offset="0" />
+        <GradientStop Color="#F1F5F9" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryButtonHoverBgBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F0FDFA" Offset="0" />
+        <GradientStop Color="#CCFBF1" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="DangerButtonGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EF4444" Offset="0" />
+        <GradientStop Color="#B91C1C" Offset="1" />
+    </LinearGradientBrush>
+</ResourceDictionary>

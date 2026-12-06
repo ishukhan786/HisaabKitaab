@@ -1,0 +1,36 @@
+<UserControl x:Class="HisaabKitaab.App.Views.PlaceholderPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Margin="32">
+        <Border Style="{StaticResource CardBorderStyle}" MaxWidth="520" MinWidth="380">
+            <StackPanel HorizontalAlignment="Center">
+                <Border Background="{DynamicResource AccentGoldBrush}"
+                        CornerRadius="12"
+                        Padding="12,5"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,16">
+                    <TextBlock Text="{Binding PhaseBadge}"
+                               Foreground="#0F172A"
+                               FontWeight="SemiBold"
+                               FontSize="12" />
+                </Border>
+                <ui:SymbolIcon Symbol="DocumentCheckmark24"
+                               FontSize="44"
+                               Foreground="{DynamicResource PrimaryBrush}"
+                               Margin="0,0,0,12" />
+                <TextBlock Text="{Binding Title}"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="14"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

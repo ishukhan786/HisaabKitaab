@@ -1,0 +1,321 @@
+<UserControl x:Class="HisaabKitaab.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:conv="clr-namespace:HisaabKitaab.App.Converters"
+             Loaded="OnLoaded">
+    <UserControl.Resources>
+        <conv:MoneyFormatConverter x:Key="MoneyFormatConverter" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="4">
+            <!-- Hero Banner -->
+            <Border Style="{StaticResource HeroCardStyle}" Margin="0,0,0,18">
+                <StackPanel VerticalAlignment="Center">
+                    <Grid>
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc[NavDashboard]}"
+                                   FontFamily="Bombay Black Unicode, Bombay Unicode, Calibri, Segoe UI"
+                                       FontSize="28"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource HeroTitleBrush}" />
+                            <TextBlock Text="{Binding Loc[AppSubtitle]}"
+                                       FontSize="13.5"
+                                       Foreground="{DynamicResource HeroSubtitleBrush}"
+                                       Margin="0,4,0,0" />
+                        </StackPanel>
+
+                        <TextBlock Text="خوش آمدید"
+                                   FontSize="26"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource HeroTitleBrush}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <WrapPanel Margin="0,16,0,0">
+                        <ui:Button Content="{Binding Loc[NavHisaabRegister]}"
+                                   Icon="{ui:SymbolIcon Table24}"
+                                   Appearance="Secondary"
+                                   Padding="14,9"
+                                   Command="{Binding GoToHisaabRegisterCommand}"
+                                   Margin="0,0,10,4" />
+                        <ui:Button Content="{Binding Loc[NavRoznamcha]}"
+                                   Icon="{ui:SymbolIcon BookOpen24}"
+                                   Appearance="Secondary"
+                                   Padding="14,9"
+                                   Command="{Binding GoToRoznamchaCommand}"
+                                   Margin="0,0,10,4" />
+                        <ui:Button Content="{Binding Loc[NavCustomersKhata]}"
+                                   Icon="{ui:SymbolIcon People24}"
+                                   Appearance="Secondary"
+                                   Padding="14,9"
+                                   Command="{Binding GoToCustomersKhataCommand}"
+                                   Margin="0,0,10,4" />
+                        <ui:Button Content="{Binding Loc[BtnBackupNow]}"
+                                   Icon="{ui:SymbolIcon Save24}"
+                                   Appearance="Secondary"
+                                   Padding="14,9"
+                                   Command="{Binding BackupNowCommand}"
+                                   Margin="0,0,10,4" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- KPI Cards (Clean Grid inside each card) -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource IconBadgeStyle}" Width="48" Height="48" Background="{DynamicResource PrimarySoftBrush}">
+                            <ui:SymbolIcon Symbol="Money24" FontSize="24" Foreground="{DynamicResource PrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc[DashTodayCash]}" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding TodayCashBalance, Converter={StaticResource MoneyFormatConverter}}" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource IconBadgeStyle}" Width="48" Height="48" Background="{DynamicResource GoldSoftBrush}">
+                            <ui:SymbolIcon Symbol="People24" FontSize="24" Foreground="{DynamicResource AccentGoldBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc[DashTotalCustomers]}" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding TotalCustomers, Converter={StaticResource MoneyFormatConverter}}" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="4" Style="{StaticResource CardBorderStyle}" Padding="20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Style="{StaticResource IconBadgeStyle}" Width="48" Height="48" Background="{DynamicResource JamaSoftBrush}">
+                            <ui:SymbolIcon Symbol="DocumentText24" FontSize="24" Foreground="{DynamicResource JamaBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc[DashTodayEntries]}" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding TodayEntriesCount, Converter={StaticResource MoneyFormatConverter}}" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Party Summary Card -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="20">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,16">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,10,0">
+                                <ui:SymbolIcon Symbol="BuildingShop24" FontSize="19" Foreground="{DynamicResource PrimaryBrush}" />
+                            </Border>
+                            <TextBlock Text="{Binding Loc[DashPartySummary]}"
+                                       FontSize="17"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="3"
+                                    Margin="0,0,10,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <ui:Button Content="{Binding Loc[PeriodAll]}"
+                                               Command="{Binding SetPartySummaryPeriodCommand}"
+                                               CommandParameter="All"
+                                               Padding="12,5"
+                                               Margin="0,0,3,0">
+                                        <ui:Button.Style>
+                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                                <Setter Property="Appearance" Value="Secondary" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PartySummaryPeriod}" Value="All">
+                                                        <Setter Property="Appearance" Value="Primary" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <ui:Button Content="{Binding Loc[PeriodToday]}"
+                                               Command="{Binding SetPartySummaryPeriodCommand}"
+                                               CommandParameter="Today"
+                                               Padding="12,5"
+                                               Margin="0,0,3,0">
+                                        <ui:Button.Style>
+                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                                <Setter Property="Appearance" Value="Secondary" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PartySummaryPeriod}" Value="Today">
+                                                        <Setter Property="Appearance" Value="Primary" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <ui:Button Content="{Binding Loc[Period7Days]}"
+                                               Command="{Binding SetPartySummaryPeriodCommand}"
+                                               CommandParameter="7Days"
+                                               Padding="12,5"
+                                               Margin="0,0,3,0">
+                                        <ui:Button.Style>
+                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                                <Setter Property="Appearance" Value="Secondary" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PartySummaryPeriod}" Value="7Days">
+                                                        <Setter Property="Appearance" Value="Primary" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <ui:Button Content="{Binding Loc[PeriodMonthly]}"
+                                               Command="{Binding SetPartySummaryPeriodCommand}"
+                                               CommandParameter="Monthly"
+                                               Padding="12,5"
+                                               Margin="0,0,6,0">
+                                        <ui:Button.Style>
+                                            <Style TargetType="ui:Button" BasedOn="{StaticResource {x:Type ui:Button}}">
+                                                <Setter Property="Appearance" Value="Secondary" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PartySummaryPeriod}" Value="Monthly">
+                                                        <Setter Property="Appearance" Value="Primary" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ui:Button.Style>
+                                    </ui:Button>
+                                    <DatePicker SelectedDate="{Binding SelectedSummaryDate}"
+                                                SelectedDateFormat="Short"
+                                                Width="124"
+                                                VerticalAlignment="Center"
+                                                ToolTip="{Binding Loc[ColDate]}" />
+                                </StackPanel>
+                            </Border>
+
+                            <ui:Button Content="{Binding Loc[NavParties]}"
+                                       Icon="{ui:SymbolIcon BuildingShop24}"
+                                       Padding="12,7"
+                                       Command="{Binding GoToPartiesCommand}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- 4 KPI Totals -->
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Loc[LabelTotalEntries]}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Text="{Binding PartyTotalEntries, Converter={StaticResource MoneyFormatConverter}}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Background="{DynamicResource PrimarySoftBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Loc[LabelTotalBaqaya]}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Text="{Binding PartyTotalBaqaya, Converter={StaticResource MoneyFormatConverter}}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Background="{DynamicResource GoldSoftBrush}" BorderBrush="{DynamicResource AccentGoldBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Loc[LabelTotalDirham]}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Text="{Binding PartyTotalDirham, Converter={StaticResource MoneyFormatConverter}}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="6" Background="{DynamicResource JamaSoftBrush}" BorderBrush="{DynamicResource JamaBrush}" BorderThickness="1" CornerRadius="10" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Loc[LabelTotalPkr]}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock Text="{Binding PartyTotalPkr, Converter={StaticResource MoneyFormatConverter}}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource JamaBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Per-Party Breakdown -->
+                    <Border Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="10,6">
+                        <ItemsControl ItemsSource="{Binding PartySummaries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,0,0,0.6" Padding="8,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.6*" />
+                                                <ColumnDefinition Width="85" />
+                                                <ColumnDefinition Width="95" />
+                                                <ColumnDefinition Width="115" />
+                                                <ColumnDefinition Width="115" />
+                                                <ColumnDefinition Width="125" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" FontSize="13.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+
+                                            <Border Grid.Column="1" Background="{DynamicResource GoldSoftBrush}" CornerRadius="5" Padding="8,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Currency}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentGoldBrush}" />
+                                            </Border>
+
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DataContext.Loc[LabelTotalEntries], RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding TotalEntries, Converter={StaticResource MoneyFormatConverter}}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DataContext.Loc[ColHisaabBaqaya], RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding TotalBaqaya, Converter={StaticResource MoneyFormatConverter}}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DataContext.Loc[ColDirham], RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding TotalDirham, Converter={StaticResource MoneyFormatConverter}}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                            </StackPanel>
+
+                                            <StackPanel Grid.Column="5" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding DataContext.Loc[ColPkr], RelativeSource={RelativeSource AncestorType=UserControl}}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding TotalPkr, Converter={StaticResource MoneyFormatConverter}}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource JamaBrush}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

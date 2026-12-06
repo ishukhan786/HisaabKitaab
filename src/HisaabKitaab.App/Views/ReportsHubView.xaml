@@ -1,0 +1,70 @@
+<UserControl x:Class="HisaabKitaab.App.Views.ReportsHubView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <StackPanel Margin="4">
+        <TextBlock Text="{Binding Loc[NavReports]}"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="{DynamicResource TextPrimaryBrush}"
+                   Margin="0,0,0,16" />
+
+        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,12,0">
+                    <ui:SymbolIcon Symbol="CalendarLtr24" FontSize="20" Foreground="{DynamicResource PrimaryBrush}" />
+                </Border>
+                <TextBlock Text="{Binding Loc[LabelFromDate]}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <DatePicker SelectedDate="{Binding FromDate}" SelectedDateFormat="Short" Width="140" Margin="0,0,16,0" />
+                <TextBlock Text="{Binding Loc[LabelToDate]}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource TextSecondaryBrush}" />
+                <DatePicker SelectedDate="{Binding ToDate}" SelectedDateFormat="Short" Width="140" />
+            </StackPanel>
+        </Border>
+
+        <UniformGrid Columns="2" Rows="2">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,12,12">
+                <StackPanel>
+                    <Border Style="{StaticResource IconBadgeStyle}" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="Table24" FontSize="24" Foreground="{DynamicResource PrimaryBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding Loc[NavHisaabRegister]}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding Loc[DescReportRegister]}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+                    <ui:Button Content="{Binding Loc[BtnPrintPreview]}" Icon="{ui:SymbolIcon Print24}" Appearance="Primary" Padding="14,9" Command="{Binding PrintHisaabRegisterCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,12,12">
+                <StackPanel>
+                    <Border Style="{StaticResource IconBadgeStyle}" Background="{DynamicResource GoldSoftBrush}" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="BookOpen24" FontSize="24" Foreground="{DynamicResource AccentGoldBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding Loc[NavRoznamcha]}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding Loc[DescReportRoznamcha]}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+                    <ui:Button Content="{Binding Loc[BtnPrintRange]}" Icon="{ui:SymbolIcon Print24}" Appearance="Primary" Padding="14,9" Command="{Binding PrintRoznamchaRangeCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,12,0">
+                <StackPanel>
+                    <Border Style="{StaticResource IconBadgeStyle}" Background="{DynamicResource JamaSoftBrush}" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="People24" FontSize="24" Foreground="{DynamicResource JamaBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding Loc[NavCustomersKhata]}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding Loc[DescReportCustomers]}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+                    <ui:Button Content="{Binding Loc[BtnPrintAllBalances]}" Icon="{ui:SymbolIcon Print24}" Appearance="Primary" Padding="14,9" Command="{Binding PrintAllCustomerBalancesCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <Border Style="{StaticResource IconBadgeStyle}" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,0,12">
+                        <ui:SymbolIcon Symbol="DocumentTable24" FontSize="24" Foreground="{DynamicResource PrimaryBrush}" />
+                    </Border>
+                    <TextBlock Text="{Binding Loc[BtnExportExcel]}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{Binding Loc[DescReportExcel]}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14" />
+                    <ui:Button Content="{Binding Loc[BtnExportExcel]}" Icon="{ui:SymbolIcon ArrowExport24}" Padding="14,9" Command="{Binding ExportExcelCommand}" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+    </StackPanel>
+</UserControl>

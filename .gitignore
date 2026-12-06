@@ -1,0 +1,41 @@
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+installer/publish/
+installer/output/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# .NET / NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
+
+# Local SQLite databases & backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.hkbackup
+
+# Logs & OS files
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

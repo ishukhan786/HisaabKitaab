@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/HisaabKitaab.App/HisaabKitaab.App.csproj" />
+    <Project Path="src/HisaabKitaab.Core/HisaabKitaab.Core.csproj" />
+    <Project Path="src/HisaabKitaab.Data/HisaabKitaab.Data.csproj" />
+    <Project Path="src/HisaabKitaab.Reports/HisaabKitaab.Reports.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/HisaabKitaab.Tests/HisaabKitaab.Tests.csproj" />
+  </Folder>
+</Solution>

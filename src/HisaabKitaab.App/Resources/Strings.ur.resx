@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>حساب کتاب</value></data>
+  <data name="AppSubtitle" xml:space="preserve"><value>آف لائن کھاتہ اور رقوم منتقلی رجسٹر</value></data>
+  <data name="NavDashboard" xml:space="preserve"><value>ڈیش بورڈ</value></data>
+  <data name="NavHisaabRegister" xml:space="preserve"><value>حساب رجسٹر</value></data>
+  <data name="NavParties" xml:space="preserve"><value>پارٹیاں</value></data>
+  <data name="NavRoznamcha" xml:space="preserve"><value>روزنامچہ</value></data>
+  <data name="NavCustomersKhata" xml:space="preserve"><value>کسٹمرز کھاتہ</value></data>
+  <data name="NavReports" xml:space="preserve"><value>رپورٹس</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>ترتیبات</value></data>
+  <data name="ToggleTheme" xml:space="preserve"><value>تھیم تبدیل کریں</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>روشن</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>تاریک تھیم</value></data>
+  <data name="BtnNew" xml:space="preserve"><value>نیا</value></data>
+  <data name="BtnSave" xml:space="preserve"><value>محفوظ کریں</value></data>
+  <data name="BtnDelete" xml:space="preserve"><value>حذف کریں</value></data>
+  <data name="BtnCancel" xml:space="preserve"><value>منسوخ</value></data>
+  <data name="BtnPrint" xml:space="preserve"><value>پرنٹ</value></data>
+  <data name="BtnSearch" xml:space="preserve"><value>تلاش</value></data>
+  <data name="BtnUndo" xml:space="preserve"><value>واپس</value></data>
+  <data name="BtnBrowse" xml:space="preserve"><value>منتخب کریں</value></data>
+  <data name="ColSerialNo" xml:space="preserve"><value>نمبر شمار</value></data>
+  <data name="ColDate" xml:space="preserve"><value>تاریخ</value></data>
+  <data name="ColDetails" xml:space="preserve"><value>تفصیل</value></data>
+  <data name="ColBanam" xml:space="preserve"><value>بنام</value></data>
+  <data name="ColJama" xml:space="preserve"><value>جمع</value></data>
+  <data name="ColBaqaya" xml:space="preserve"><value>بقایا</value></data>
+  <data name="ColHisaabBaqaya" xml:space="preserve"><value>بقایا</value></data>
+  <data name="ColSender" xml:space="preserve"><value>بھیجنے والا</value></data>
+  <data name="ColReceiver" xml:space="preserve"><value>وصول کنندہ</value></data>
+  <data name="ColAddress" xml:space="preserve"><value>پتہ</value></data>
+  <data name="ColDirham" xml:space="preserve"><value>درہم</value></data>
+  <data name="ColPkr" xml:space="preserve"><value>روپے</value></data>
+  <data name="LabelTotal" xml:space="preserve"><value>میزان</value></data>
+  <data name="MsgUnexpectedError" xml:space="preserve"><value>ایک غیر متوقع خرابی پیش آگئی۔ براہ کرم لاگ فائل دیکھیں۔</value></data>
+  <data name="MsgStartupError" xml:space="preserve"><value>ایپ شروع کرنے میں خرابی:</value></data>
+  <data name="StatusOfflineReady" xml:space="preserve"><value>آف لائن • محفوظ ڈیٹا بیس</value></data>
+  <data name="SearchCustomerPlaceholder" xml:space="preserve"><value>نام، فون نمبر یا اکاؤنٹ نمبر تلاش کریں...</value></data>
+  <data name="BtnAddCustomer" xml:space="preserve"><value>نیا کسٹمر</value></data>
+  <data name="LabelCustomerName" xml:space="preserve"><value>نام *</value></data>
+  <data name="LabelPhone" xml:space="preserve"><value>فون نمبر</value></data>
+  <data name="LabelAddress" xml:space="preserve"><value>پتہ</value></data>
+  <data name="LabelAccountNo" xml:space="preserve"><value>اکاؤنٹ نمبر</value></data>
+  <data name="LabelReceivable" xml:space="preserve"><value>لینے ہیں</value></data>
+  <data name="LabelPayable" xml:space="preserve"><value>دینے ہیں</value></data>
+  <data name="LabelNetBalance" xml:space="preserve"><value>خالص بقایا</value></data>
+  <data name="LabelSettled" xml:space="preserve"><value>برابر</value></data>
+  <data name="BtnPrintStatement" xml:space="preserve"><value>اسٹیٹمنٹ پرنٹ</value></data>
+  <data name="BtnPrintAllBalances" xml:space="preserve"><value>تمام بیلنس رپورٹ</value></data>
+  <data name="LabelFromDate" xml:space="preserve"><value>از</value></data>
+  <data name="LabelEntryDate" xml:space="preserve"><value>انٹری کی تاریخ</value></data>
+  <data name="LabelToDate" xml:space="preserve"><value>تک</value></data>
+  <data name="BtnFilter" xml:space="preserve"><value>فلٹر</value></data>
+  <data name="BtnClearFilter" xml:space="preserve"><value>صاف کریں</value></data>
+  <data name="MsgCustomerNameRequired" xml:space="preserve"><value>کسٹمر کا نام درج کرنا ضروری ہے۔</value></data>
+  <data name="MsgCustomerCreated" xml:space="preserve"><value>نیا کسٹمر محفوظ ہوگیا۔</value></data>
+  <data name="MsgEntrySaved" xml:space="preserve"><value>اندراج محفوظ ہوگیا۔</value></data>
+  <data name="MsgEntryDeleted" xml:space="preserve"><value>اندراج حذف ہوگیا۔</value></data>
+  <data name="MsgConfirmDeleteCustomer" xml:space="preserve"><value>کیا آپ واقعی اس کسٹمر اور اس کا کھاتہ حذف کرنا چاہتے ہیں؟</value></data>
+  <data name="MsgConfirmDeleteEntry" xml:space="preserve"><value>کیا آپ واقعی یہ اندراج حذف کرنا چاہتے ہیں؟ بعد کے تمام بقایا دوبارہ حساب ہوں گے۔</value></data>
+  <data name="MsgUndoSuccess" xml:space="preserve"><value>آخری عمل واپس لے لیا گیا۔</value></data>
+  <data name="MsgSelectCustomerFirst" xml:space="preserve"><value>کھاتہ دیکھنے یا اندراج کرنے کے لیے فہرست سے کسٹمر منتخب کریں۔</value></data>
+  <data name="MsgPdfGenerated" xml:space="preserve"><value>پی ڈی ایف رپورٹ تیار ہوگئی۔</value></data>
+  <data name="ConfirmTitle" xml:space="preserve"><value>حذف کی تصدیق</value></data>
+  <data name="LabelOpeningBalance" xml:space="preserve"><value>ابتدائی بقایا</value></data>
+  <data name="LabelClosingBalance" xml:space="preserve"><value>اختتامی بقایا</value></data>
+  <data name="BtnToday" xml:space="preserve"><value>آج</value></data>
+  <data name="BtnPrintDaily" xml:space="preserve"><value>آج کا پرنٹ</value></data>
+  <data name="BtnPrintRange" xml:space="preserve"><value>مدت پرنٹ</value></data>
+  <data name="MsgConfirmDeleteRoznamcha" xml:space="preserve"><value>کیا آپ واقعی روزنامچہ کا یہ اندراج حذف کرنا چاہتے ہیں؟ بعد کے بقایا دوبارہ حساب ہوں گے۔</value></data>
+  <data name="SearchRegisterPlaceholder" xml:space="preserve"><value>بھیجنے والا، وصول کنندہ یا پتہ تلاش کریں...</value></data>
+  <data name="LabelExchangeRate" xml:space="preserve"><value>ریٹ</value></data>
+  <data name="LabelFormula" xml:space="preserve"><value>بقایا فارمولا</value></data>
+  <data name="FormulaTooltip" xml:space="preserve"><value>دستیاب متغیرات: درہم (Dirham)، روپے (Pkr)، ریٹ (ExchangeRate)</value></data>
+  <data name="BtnPrintPreview" xml:space="preserve"><value>پرنٹ پیش نظارہ</value></data>
+  <data name="BtnExportPdf" xml:space="preserve"><value>پی ڈی ایف محفوظ کریں</value></data>
+  <data name="MsgConfirmDeleteRegister" xml:space="preserve"><value>کیا آپ واقعی حساب رجسٹر کا یہ اندراج حذف کرنا چاہتے ہیں؟</value></data>
+  <data name="MsgPdfSaved" xml:space="preserve"><value>پی ڈی ایف کامیابی سے محفوظ ہوگئی۔</value></data>
+  <data name="DashTodayCash" xml:space="preserve"><value>آج کا کیش بیلنس</value></data>
+  <data name="DashTotalCustomers" xml:space="preserve"><value>کل کسٹمرز</value></data>
+  <data name="DashTodayEntries" xml:space="preserve"><value>آج کے اندراجات</value></data>
+  <data name="DashSevenDayChart" xml:space="preserve"><value>گزشتہ ۷ دنوں کا کیش فلو (جمع بمقابلہ بنام)</value></data>
+  <data name="DashQuickActions" xml:space="preserve"><value>فوری کارروائیاں</value></data>
+  <data name="BtnBackupNow" xml:space="preserve"><value>بیک اپ لیں</value></data>
+  <data name="BtnExportExcel" xml:space="preserve"><value>ایکسل میں محفوظ کریں</value></data>
+  <data name="BtnExportHkBackup" xml:space="preserve"><value>بیک اپ فائل برآمد کریں</value></data>
+  <data name="BtnImportHkBackup" xml:space="preserve"><value>بیک اپ فائل درآمد کریں</value></data>
+  <data name="BtnRestoreDb" xml:space="preserve"><value>بحال کریں</value></data>
+  <data name="LabelBusinessName" xml:space="preserve"><value>کاروبار کا نام</value></data>
+  <data name="LabelBackupFolder" xml:space="preserve"><value>بیک اپ فولڈر</value></data>
+  <data name="LabelAutoBackupExit" xml:space="preserve"><value>بند کرتے وقت خودکار بیک اپ (آخری ۳۰ محفوظ)</value></data>
+  <data name="LabelDigitsStyle" xml:space="preserve"><value>اعداد کا انداز</value></data>
+  <data name="DigitsWestern" xml:space="preserve"><value>مغربی اعداد (0123)</value></data>
+  <data name="DigitsUrdu" xml:space="preserve"><value>اردو اعداد (۰۱۲۳)</value></data>
+  <data name="LabelFontStyle" xml:space="preserve"><value>اردو فونٹ</value></data>
+  <data name="FontNastaliq" xml:space="preserve"><value>نستعلیق (خوشخطی)</value></data>
+  <data name="FontNaskh" xml:space="preserve"><value>نسخ (جدول کے لیے موزوں)</value></data>
+  <data name="LabelEnablePin" xml:space="preserve"><value>ایپ پن لاک فعال کریں</value></data>
+  <data name="LabelNewPin" xml:space="preserve"><value>نیا پن سیٹ / تبدیل کریں</value></data>
+  <data name="LabelPrintFooter" xml:space="preserve"><value>پرنٹ فوٹر نوٹ</value></data>
+  <data name="LabelAbout" xml:space="preserve"><value>حساب کتاب کے بارے میں</value></data>
+  <data name="MsgSettingsSaved" xml:space="preserve"><value>ترتیبات کامیابی سے محفوظ ہوگئیں۔</value></data>
+  <data name="MsgBackupSuccess" xml:space="preserve"><value>بیک اپ کامیابی سے مکمل ہوگیا۔</value></data>
+  <data name="MsgRestoreSuccess" xml:space="preserve"><value>ڈیٹا کامیابی سے بحال ہوگیا۔</value></data>
+  <data name="MsgExcelSuccess" xml:space="preserve"><value>ایکسل فائل کامیابی سے محفوظ ہوگئی۔</value></data>
+  <data name="MsgConfirmRestore" xml:space="preserve"><value>بیک اپ بحال کرنے سے موجودہ ڈیٹا تبدیل ہو جائے گا۔ کیا آپ جاری رکھنا چاہتے ہیں؟</value></data>
+  <data name="MsgInvalidFormula" xml:space="preserve"><value>غلط بقایا فارمولا:</value></data>
+  <data name="PinPromptTitle" xml:space="preserve"><value>ایپ کھولنے کے لیے پن درج کریں</value></data>
+  <data name="PinUnlockBtn" xml:space="preserve"><value>ان لاک کریں</value></data>
+  <data name="PinIncorrect" xml:space="preserve"><value>غلط پن۔ دوبارہ کوشش کریں۔</value></data>
+  <data name="ToastInfo" xml:space="preserve"><value>اطلاع</value></data>
+  <data name="ToastSuccess" xml:space="preserve"><value>کامیابی</value></data>
+  <data name="ToastWarning" xml:space="preserve"><value>انتباہ</value></data>
+  <data name="ToastError" xml:space="preserve"><value>خرابی</value></data>
+  <data name="FilterPdfFiles" xml:space="preserve"><value>پی ڈی ایف فائلیں (*.pdf)|*.pdf</value></data>
+  <data name="FilterExcelFiles" xml:space="preserve"><value>ایکسل فائلیں (*.xlsx)|*.xlsx</value></data>
+  <data name="FilterDbFiles" xml:space="preserve"><value>ڈیٹا بیس بیک اپ (*.db)|*.db</value></data>
+  <data name="FilterHkBackupFiles" xml:space="preserve"><value>حساب کتاب بیک اپ (*.hkbackup)|*.hkbackup</value></data>
+  <data name="FilterImageFiles" xml:space="preserve"><value>تصویری فائلیں (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg</value></data>
+  <data name="AppVersionLabel" xml:space="preserve"><value>ورژن ۱.۲.۰</value></data>
+  <data name="BtnAddEntry" xml:space="preserve"><value>اندراج شامل کریں</value></data>
+  <data name="LabelPrintFontSize" xml:space="preserve"><value>پرنٹ سائز</value></data>
+  <data name="LabelPartyName" xml:space="preserve"><value>پارٹی کا نام</value></data>
+  <data name="LabelCurrency" xml:space="preserve"><value>کرنسی</value></data>
+  <data name="BtnAddParty" xml:space="preserve"><value>پارٹی شامل کریں</value></data>
+  <data name="LabelParties" xml:space="preserve"><value>پارٹیاں</value></data>
+  <data name="MsgPartyNameRequired" xml:space="preserve"><value>پارٹی کا نام درج کرنا ضروری ہے۔</value></data>
+  <data name="MsgPartyCreated" xml:space="preserve"><value>نئی پارٹی محفوظ ہوگئی۔</value></data>
+  <data name="MsgConfirmDeleteParty" xml:space="preserve"><value>کیا آپ واقعی اس پارٹی کو حذف کرنا چاہتے ہیں؟</value></data>
+  <data name="LabelStartingSerial" xml:space="preserve"><value>شروع نمبر شمار</value></data>
+  <data name="LabelSabqaCash" xml:space="preserve"><value>سابقہ کیش</value></data>
+  <data name="LabelTotalBanam" xml:space="preserve"><value>کل بنام</value></data>
+  <data name="LabelTotalJama" xml:space="preserve"><value>کل جمع</value></data>
+  <data name="LabelMatawaqoCash" xml:space="preserve"><value>متوقع کیش</value></data>
+  <data name="LabelNaqdCash" xml:space="preserve"><value>نقد کیش</value></data>
+  <data name="LabelFarq" xml:space="preserve"><value>فرق</value></data>
+  <data name="ShortcutsHint" xml:space="preserve"><value>شارٹ کٹس: Ctrl+N نیا اندراج  •  Ctrl+S محفوظ  •  Ctrl+P پرنٹ  •  Ctrl+F تلاش</value></data>
+  <data name="DescReportRegister" xml:space="preserve"><value>A4 لینڈ اسکیپ — تمام اندراجات اور میزان کے ساتھ پرنٹ</value></data>
+  <data name="DescReportRoznamcha" xml:space="preserve"><value>منتخب تاریخوں کے مطابق یومیہ کیش بک رپورٹ</value></data>
+  <data name="DescReportCustomers" xml:space="preserve"><value>تمام کسٹمرز کے لینے اور دینے بقایا کی مکمل فہرست</value></data>
+  <data name="DescReportExcel" xml:space="preserve"><value>حساب رجسٹر، روزنامچہ اور کسٹمرز کھاتہ ایکسل میں</value></data>
+  <data name="SectionBusiness" xml:space="preserve"><value>کاروباری اور کرنسی معلومات</value></data>
+  <data name="SectionBackup" xml:space="preserve"><value>بیک اپ، بحالی اور ایکسل</value></data>
+  <data name="SectionSecurity" xml:space="preserve"><value>ایپ سیکیورٹی (پن لاک)</value></data>
+  <data name="LabelPageOrientation" xml:space="preserve"><value>صفحہ کی سمت:</value></data>
+  <data name="LabelLandscape" xml:space="preserve"><value>لینڈ اسکیپ</value></data>
+  <data name="LabelPortrait" xml:space="preserve"><value>پورٹریٹ</value></data>
+  <data name="LabelTotalPages" xml:space="preserve"><value>کل صفحات:</value></data>
+  <data name="BtnClose" xml:space="preserve"><value>بند کریں</value></data>
+  <data name="BtnOpenExternalPrint" xml:space="preserve"><value>پرنٹ / کھولیں</value></data>
+  <data name="LabelTotalEntries" xml:space="preserve"><value>کل اندراجات</value></data>
+  <data name="LabelTotalBaqaya" xml:space="preserve"><value>کل بقایا</value></data>
+  <data name="LabelTotalDirham" xml:space="preserve"><value>کل درہم</value></data>
+  <data name="LabelTotalPkr" xml:space="preserve"><value>کل روپیہ</value></data>
+  <data name="LabelSummaryPeriod" xml:space="preserve"><value>خلاصہ مدت:</value></data>
+  <data name="PeriodAll" xml:space="preserve"><value>مکمل</value></data>
+  <data name="PeriodToday" xml:space="preserve"><value>آج</value></data>
+  <data name="Period7Days" xml:space="preserve"><value>7 دن</value></data>
+  <data name="PeriodMonthly" xml:space="preserve"><value>ماہانہ</value></data>
+  <data name="DashPartySummary" xml:space="preserve"><value>پارٹی خلاصہ</value></data>
+  <data name="BtnBackToCustomers" xml:space="preserve"><value>کسٹمرز فہرست</value></data>
+  <data name="LabelLastBackup" xml:space="preserve"><value>آخری بیک اپ:</value></data>
+  <data name="MsgNoBackupYet" xml:space="preserve"><value>ابھی تک کوئی بیک اپ نہیں</value></data>
+  <data name="SectionAccountSecurity" xml:space="preserve"><value>یوزر نیم اور پاسورڈ (لاگ ان)</value></data>
+  <data name="LabelEnablePassword" xml:space="preserve"><value>لاگ ان پاسورڈ فعال کریں</value></data>
+  <data name="LabelUsername" xml:space="preserve"><value>یوزر نیم</value></data>
+  <data name="LabelNewPassword" xml:space="preserve"><value>نیا پاسورڈ</value></data>
+  <data name="LabelConfirmPassword" xml:space="preserve"><value>پاسورڈ کی تصدیق</value></data>
+  <data name="MsgPasswordMismatch" xml:space="preserve"><value>نیا پاسورڈ اور تصدیقی پاسورڈ ایک جیسے نہیں ہیں۔</value></data>
+  <data name="MsgPasswordRequired" xml:space="preserve"><value>یوزر نیم اور پاسورڈ درج کرنا ضروری ہے۔</value></data>
+  <data name="MsgCredentialsUpdated" xml:space="preserve"><value>یوزر نیم اور پاسورڈ کامیابی سے محفوظ ہوگئے۔</value></data>
+  <data name="BtnSaveCredentials" xml:space="preserve"><value>یوزر نیم اور پاسورڈ محفوظ کریں</value></data>
+  <data name="LabelReference" xml:space="preserve"><value>حوالہ</value></data>
+</root>

@@ -1,0 +1,275 @@
+<UserControl x:Class="HisaabKitaab.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+             xmlns:beh="clr-namespace:HisaabKitaab.App.Behaviors"
+             Loaded="OnLoaded"
+             PreviewKeyDown="OnPreviewKeyDown">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="4">
+            <!-- Hero Header Bar -->
+            <Border Style="{StaticResource HeroCardStyle}" Padding="20,16" Margin="0,0,0,16">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="46" Height="46" CornerRadius="12" Background="{DynamicResource HeroIconBgBrush}" Margin="0,0,14,0">
+                            <ui:SymbolIcon Symbol="Settings24" FontSize="24" Foreground="{DynamicResource HeroTitleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="{Binding Loc[NavSettings]}"
+                                       FontSize="24"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource HeroTitleBrush}" />
+                            <TextBlock Text="{Binding Loc[SectionBusiness]}"
+                                       FontSize="12.5"
+                                       Foreground="{DynamicResource HeroSubtitleBrush}"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ui:Button DockPanel.Dock="Right"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Content="{Binding Loc[BtnSave]}"
+                               Icon="{ui:SymbolIcon Save24}"
+                               Appearance="Primary"
+                               Padding="20,10"
+                               Command="{Binding SaveCommand}" />
+                </DockPanel>
+            </Border>
+
+            <!-- 2-Column Executive Settings Grid -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*" />
+                    <ColumnDefinition Width="16" />
+                    <ColumnDefinition Width="0.95*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- START COLUMN: Business & Currency + App Security -->
+                <StackPanel Grid.Column="0">
+                    <!-- Business, Currency, Font & Digits -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,16">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,10,0">
+                                    <ui:SymbolIcon Symbol="Building24" FontSize="19" Foreground="{DynamicResource PrimaryBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding Loc[SectionBusiness]}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="14" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="14" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="{Binding Loc[LabelBusinessName]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9" Text="{Binding BusinessName, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="0" Grid.Column="2">
+                                    <TextBlock Text="{Binding Loc[LabelPrintFooter]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9" Text="{Binding PrintFooterNote, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="0">
+                                    <TextBlock Text="{Binding Loc[LabelExchangeRate]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9" FlowDirection="LeftToRight" beh:WesternDigitsBehavior.IsEnabled="True" Text="{Binding DefaultExchangeRate, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Grid.Column="2">
+                                    <TextBlock Text="{Binding Loc[LabelFormula]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9" FlowDirection="LeftToRight" Text="{Binding BaqayaFormula, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" />
+                                </StackPanel>
+                            </Grid>
+
+                            <!-- Styled Preference Pills -->
+                            <Grid Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="12,10">
+                                    <CheckBox Content="{Binding Loc[DigitsUrdu]}"
+                                              IsChecked="{Binding UseUrduNumerals}"
+                                              FontWeight="SemiBold"
+                                              VerticalAlignment="Center" />
+                                </Border>
+
+                                <Border Grid.Column="2"
+                                        Background="{DynamicResource SurfaceAltBrush}"
+                                        BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                        BorderThickness="1"
+                                        CornerRadius="10"
+                                        Padding="12,10">
+                                    <CheckBox Content="{Binding Loc[ThemeDark]}"
+                                              IsChecked="{Binding IsDarkTheme}"
+                                              FontWeight="SemiBold"
+                                              VerticalAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Username and password configuration -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,16">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" CornerRadius="10" Background="{DynamicResource JamaSoftBrush}" Margin="0,0,10,0">
+                                    <ui:SymbolIcon Symbol="LockClosed24" FontSize="19" Foreground="{DynamicResource JamaBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding Loc[SectionAccountSecurity]}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="12,10"
+                                    Margin="0,0,0,12">
+                                <CheckBox Content="{Binding Loc[LabelEnablePassword]}"
+                                          IsChecked="{Binding IsPasswordEnabled}"
+                                          FontWeight="SemiBold" />
+                            </Border>
+
+                            <TextBlock Text="{Binding Loc[LabelUsername]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                            <ui:TextBox Padding="10,9"
+                                        FlowDirection="LeftToRight"
+                                        Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}"
+                                        Margin="0,0,0,12" />
+
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="12" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding Loc[LabelNewPassword]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9"
+                                                FlowDirection="LeftToRight"
+                                                Text="{Binding NewPassword, UpdateSourceTrigger=PropertyChanged}"
+                                                PlaceholderText="••••••" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{Binding Loc[LabelConfirmPassword]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                                    <ui:TextBox Padding="10,9"
+                                                FlowDirection="LeftToRight"
+                                                Text="{Binding ConfirmPassword, UpdateSourceTrigger=PropertyChanged}"
+                                                PlaceholderText="••••••" />
+                                </StackPanel>
+                            </Grid>
+
+                            <ui:Button Content="{Binding Loc[BtnSaveCredentials]}"
+                                       Icon="{ui:SymbolIcon Key24}"
+                                       Appearance="Primary"
+                                       HorizontalAlignment="Stretch"
+                                       Padding="14,10"
+                                       Command="{Binding SaveCredentialsCommand}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- END COLUMN: Backup, Restore & Excel + About -->
+                <StackPanel Grid.Column="2">
+                    <!-- Backup, Restore, USB Portable & Excel -->
+                    <Border Style="{StaticResource CardBorderStyle}" Padding="20" Margin="0,0,0,16">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,16">
+                                <Border Style="{StaticResource IconBadgeStyle}" Width="38" Height="38" CornerRadius="10" Background="{DynamicResource GoldSoftBrush}" Margin="0,0,10,0">
+                                    <ui:SymbolIcon Symbol="Archive24" FontSize="19" Foreground="{DynamicResource AccentGoldBrush}" />
+                                </Border>
+                                <TextBlock Text="{Binding Loc[SectionBackup]}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding Loc[LabelBackupFolder]}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,5" />
+                            <DockPanel Margin="0,0,0,12">
+                                <ui:Button DockPanel.Dock="Left"
+                                           Content="{Binding Loc[BtnBrowse]}"
+                                           Icon="{ui:SymbolIcon FolderOpen24}"
+                                           Command="{Binding BrowseBackupFolderCommand}"
+                                           Margin="0,0,8,0"
+                                           Padding="14,9" />
+                                <ui:TextBox Padding="10,9"
+                                            FlowDirection="LeftToRight"
+                                            Text="{Binding BackupFolderPath, UpdateSourceTrigger=PropertyChanged}" />
+                            </DockPanel>
+
+                            <Border Background="{DynamicResource SurfaceAltBrush}"
+                                    BorderBrush="{DynamicResource BorderBrushSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="12,10"
+                                    Margin="0,0,0,10">
+                                <CheckBox Content="{Binding Loc[LabelAutoBackupExit]}"
+                                          IsChecked="{Binding AutoBackupOnExit}"
+                                          FontWeight="SemiBold" />
+                            </Border>
+
+                            <Border Background="{DynamicResource PrimarySoftBrush}"
+                                    BorderBrush="{DynamicResource PrimaryBrush}"
+                                    BorderThickness="0.8"
+                                    CornerRadius="8"
+                                    Padding="10,7"
+                                    Margin="0,0,0,14">
+                                <TextBlock Text="{Binding LastBackupText}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource PrimaryBrush}" />
+                            </Border>
+
+                            <UniformGrid Columns="2" Margin="0,0,0,8">
+                                <ui:Button Content="{Binding Loc[BtnBackupNow]}"
+                                           Icon="{ui:SymbolIcon Save24}"
+                                           Appearance="Primary"
+                                           Command="{Binding BackupNowCommand}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="0,0,4,8"
+                                           Padding="12,10" />
+                                <ui:Button Content="{Binding Loc[BtnExportHkBackup]}"
+                                           Icon="{ui:SymbolIcon ArrowExport24}"
+                                           Command="{Binding ExportHkBackupCommand}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="4,0,0,8"
+                                           Padding="12,10" />
+                                <ui:Button Content="{Binding Loc[BtnImportHkBackup]}"
+                                           Icon="{ui:SymbolIcon ArrowImport24}"
+                                           Command="{Binding ImportHkBackupCommand}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="0,0,4,0"
+                                           Padding="12,10" />
+                                <ui:Button Content="{Binding Loc[BtnRestoreDb]}"
+                                           Icon="{ui:SymbolIcon History24}"
+                                           Command="{Binding RestoreDbCommand}"
+                                           HorizontalAlignment="Stretch"
+                                           Margin="4,0,0,0"
+                                           Padding="12,10" />
+                            </UniformGrid>
+
+                            <ui:Button Content="{Binding Loc[BtnExportExcel]}"
+                                       Icon="{ui:SymbolIcon DocumentTable24}"
+                                       Command="{Binding ExportExcelCommand}"
+                                       HorizontalAlignment="Stretch"
+                                       Padding="12,10" />
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

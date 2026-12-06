@@ -1,0 +1,88 @@
+<Window x:Class="HisaabKitaab.App.Views.AddCustomerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        Title="{Binding Loc[BtnAddCustomer]}"
+        Width="450"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        FlowDirection="RightToLeft"
+        FontFamily="{DynamicResource AppFontFamily}"
+        Background="{DynamicResource AppBackgroundBrush}"
+        Loaded="OnLoaded"
+        PreviewKeyDown="OnPreviewKeyDown">
+
+    <Border Margin="18" Style="{StaticResource CardBorderStyle}" Padding="20">
+        <StackPanel>
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Border Style="{StaticResource IconBadgeStyle}" Width="40" Height="40" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}" Margin="0,0,10,0">
+                    <ui:SymbolIcon Symbol="PersonAdd24" FontSize="20" Foreground="{DynamicResource PrimaryBrush}" />
+                </Border>
+                <TextBlock Text="{Binding Loc[BtnAddCustomer]}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Name -->
+            <TextBlock Text="{Binding Loc[LabelCustomerName]}"
+                       FontSize="12.5"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,0,0,4" />
+            <ui:TextBox x:Name="NameBox"
+                        Padding="10,8"
+                        PlaceholderText="{Binding Loc[LabelCustomerName]}"
+                        Text="{Binding NewCustomerName, UpdateSourceTrigger=PropertyChanged}"
+                        Margin="0,0,0,12" />
+
+            <!-- Phone -->
+            <TextBlock Text="{Binding Loc[LabelPhone]}"
+                       FontSize="12.5"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,0,0,4" />
+            <ui:TextBox Padding="10,8"
+                        PlaceholderText="{Binding Loc[LabelPhone]}"
+                        Text="{Binding NewCustomerPhone, UpdateSourceTrigger=PropertyChanged}"
+                        Margin="0,0,0,12" />
+
+            <!-- Address -->
+            <TextBlock Text="{Binding Loc[LabelAddress]}"
+                       FontSize="12.5"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       Margin="0,0,0,4" />
+            <ui:TextBox Padding="10,8"
+                        PlaceholderText="{Binding Loc[LabelAddress]}"
+                        Text="{Binding NewCustomerAddress, UpdateSourceTrigger=PropertyChanged}"
+                        Margin="0,0,0,18" />
+
+            <!-- Actions -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ui:Button Grid.Column="0"
+                           Content="{Binding Loc[BtnAddCustomer]}"
+                           Icon="{ui:SymbolIcon Checkmark24}"
+                           Appearance="Primary"
+                           Padding="14,9"
+                           HorizontalAlignment="Stretch"
+                           Click="OnSaveClick" />
+
+                <ui:Button Grid.Column="2"
+                           Content="{Binding Loc[BtnClose]}"
+                           Icon="{ui:SymbolIcon Dismiss24}"
+                           Padding="14,9"
+                           Click="OnCancelClick" />
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>
