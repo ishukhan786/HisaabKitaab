@@ -95,6 +95,12 @@ public partial class HisaabRegisterViewModel : ViewModelBase
     [ObservableProperty] private string _draftSender = string.Empty;
     [ObservableProperty] private string _draftReceiver = string.Empty;
     [ObservableProperty] private string _draftAddress = string.Empty;
+    [ObservableProperty] private ObservableCollection<string> _addressSuggestions = new();
+    [ObservableProperty] private bool _isAddressSuggestionsOpen;
+    private readonly List<string> _knownAddresses = new();
+    private readonly HashSet<string> _knownAddressSet = new(StringComparer.OrdinalIgnoreCase);
+    private bool _suppressAddressSuggest;
+    private bool _hasLoadedAddresses;
     [ObservableProperty] private decimal _draftDirham;
     [ObservableProperty] private decimal _draftPkr;
     [ObservableProperty] private decimal _draftBaqaya;
@@ -144,6 +150,71 @@ public partial class HisaabRegisterViewModel : ViewModelBase
 
     partial void OnDraftDirhamChanged(decimal value) { }
     partial void OnDraftPkrChanged(decimal value) { }
+    partial void OnDraftAddressChanged(string value)
+    {
+        if (_suppressAddressSuggest) return;
+        UpdateAddressSuggestions(value);
+    }
+
+    private void UpdateAddressSuggestions(string? input)
+    {
+        var term = input?.Trim() ?? string.Empty;
+        if (string.IsNullOrEmpty(term) || _knownAddresses.Count == 0)
+        {
+            if (AddressSuggestions.Count > 0)
+                AddressSuggestions.Clear();
+            IsAddressSuggestionsOpen = false;
+            return;
+        }
+
+        var normalizedTerm = UrduTextHelper.NormalizeForSearch(term);
+        var startsWith = new List<string>();
+        var contains = new List<string>();
+
+        foreach (var addr in _knownAddresses)
+        {
+            if (string.Equals(addr, term, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var normAddr = UrduTextHelper.NormalizeForSearch(addr);
+            if (normAddr.StartsWith(normalizedTerm, StringComparison.Ordinal))
+                startsWith.Add(addr);
+            else if (normAddr.Contains(normalizedTerm, StringComparison.Ordinal))
+                contains.Add(addr);
+        }
+
+        var matches = startsWith.Concat(contains).Take(8).ToList();
+        AddressSuggestions = new ObservableCollection<string>(matches);
+        IsAddressSuggestionsOpen = matches.Count > 0;
+    }
+
+    public void AcceptAddressSuggestion(string suggestion)
+    {
+        if (string.IsNullOrWhiteSpace(suggestion)) return;
+        _suppressAddressSuggest = true;
+        try
+        {
+            DraftAddress = suggestion;
+            IsAddressSuggestionsOpen = false;
+        }
+        finally
+        {
+            _suppressAddressSuggest = false;
+        }
+    }
+
+    public void CloseAddressSuggestions() => IsAddressSuggestionsOpen = false;
+
+    private void RememberAddress(string? address)
+    {
+        var trimmed = address?.Trim();
+        if (string.IsNullOrEmpty(trimmed)) return;
+        if (_knownAddressSet.Add(trimmed))
+        {
+            _knownAddresses.Add(trimmed);
+            _knownAddresses.Sort(UrduTextHelper.UrduComparer);
+        }
+    }
     partial void OnExchangeRateChanged(decimal value) => RecalculateAudit();
     partial void OnPerEntryChargeChanged(decimal value) => RecalculateAudit();
     partial void OnTotalDirhamChanged(decimal value) => RecalculateAudit();
@@ -232,6 +303,13 @@ public partial class HisaabRegisterViewModel : ViewModelBase
             _suppressPartyReload = false;
         }
         await ReloadRowsAsync();
+        if (!_hasLoadedAddresses)
+        {
+            _hasLoadedAddresses = true;
+            var savedAddresses = await _registerRepo.GetDistinctAddressesAsync();
+            foreach (var addr in savedAddresses)
+                RememberAddress(addr);
+        }
     }
 
     public async Task RefreshPartiesAndSelectAsync(int partyId)
@@ -339,10 +417,14 @@ public partial class HisaabRegisterViewModel : ViewModelBase
         };
 
         await _registerRepo.AddAsync(entity);
+        RememberAddress(entity.Address);
 
         DraftSender = string.Empty;
         DraftReceiver = string.Empty;
+        _suppressAddressSuggest = true;
         DraftAddress = string.Empty;
+        _suppressAddressSuggest = false;
+        IsAddressSuggestionsOpen = false;
         DraftDirham = 0m;
         DraftPkr = 0m;
         DraftBaqaya = 0m;
@@ -539,6 +621,7 @@ public partial class HisaabRegisterViewModel : ViewModelBase
             };
 
             await _registerRepo.UpdateAsync(existing);
+            RememberAddress(existing.Address);
         }
 
         await ReloadRowsAsync();

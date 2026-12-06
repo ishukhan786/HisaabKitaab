@@ -49,7 +49,7 @@ public partial class SettingsViewModel : ViewModelBase
     private int _backupOperationInProgress;
 
     public string AppVersion { get; } =
-        $"ورژن {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.4.0"}";
+        $"ورژن {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.5.0"}";
 
     public string DatabasePath => _backupService.DatabasePath;
 

@@ -17,6 +17,7 @@ public interface IHisaabRegisterRepository : IRepository<HisaabRegisterEntry>
     Task UpdatePartyStartingSerialAsync(int partyId, int startingSerialNo, CancellationToken cancellationToken = default);
     Task DeletePartyAsync(int partyId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<HisaabRegisterEntry>> SearchAsync(string? query, DateTime? from = null, DateTime? to = null, int? partyId = null, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<string>> GetDistinctAddressesAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<PartySummaryStats>> GetPartySummaryStatsAsync(DateTime? from = null, DateTime? to = null, CancellationToken cancellationToken = default);
     Task<int> GetEntryCountByDateAsync(DateTime date, CancellationToken cancellationToken = default);
     Task<int> GetNextSerialNoAsync(int? partyId = null, CancellationToken cancellationToken = default);

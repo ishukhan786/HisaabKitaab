@@ -71,6 +71,9 @@ public static class DatabaseInitializer
             await db.Database.ExecuteSqlRawAsync(
                 "CREATE INDEX IF NOT EXISTS IX_CustomerLedgerEntries_Cover_CustomerBalance ON CustomerLedgerEntries (IsDeleted, CustomerId, Date, SortOrder, Id, Baqaya);",
                 cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_IsDeleted_Address ON HisaabRegisterEntries (IsDeleted, Address);",
+                cancellationToken);
             await db.Database.ExecuteSqlRawAsync("PRAGMA optimize;", cancellationToken);
         }
         catch (Exception ex)

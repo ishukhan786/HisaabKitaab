@@ -375,7 +375,46 @@
                 <DatePicker Grid.Row="2" Grid.Column="0" SelectedDate="{Binding DraftDate}" SelectedDateFormat="Short" VerticalAlignment="Center" />
                 <ui:TextBox x:Name="DraftSenderBox" Grid.Row="2" Grid.Column="2" Padding="10,7" PlaceholderText="{Binding Loc[ColSender]}" Text="{Binding DraftSender, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />
                 <ui:TextBox x:Name="DraftReceiverBox" Grid.Row="2" Grid.Column="4" Padding="10,7" PlaceholderText="{Binding Loc[ColReceiver]}" Text="{Binding DraftReceiver, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />
-                <ui:TextBox x:Name="DraftAddressBox" Grid.Row="2" Grid.Column="6" Padding="10,7" PlaceholderText="{Binding Loc[ColAddress]}" Text="{Binding DraftAddress, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />
+                <Grid Grid.Row="2" Grid.Column="6">
+                    <ui:TextBox x:Name="DraftAddressBox"
+                                Padding="10,7"
+                                PlaceholderText="{Binding Loc[ColAddress]}"
+                                Text="{Binding DraftAddress, UpdateSourceTrigger=PropertyChanged}"
+                                PreviewKeyDown="OnDraftAddressPreviewKeyDown"
+                                LostKeyboardFocus="OnDraftAddressLostFocus"
+                                KeyDown="OnDraftKeyDown" />
+                    <Popup x:Name="AddressSuggestionsPopup"
+                           PlacementTarget="{Binding ElementName=DraftAddressBox}"
+                           Placement="Bottom"
+                           StaysOpen="False"
+                           AllowsTransparency="True"
+                           IsOpen="{Binding IsAddressSuggestionsOpen, Mode=TwoWay}">
+                        <Border MinWidth="{Binding ActualWidth, ElementName=DraftAddressBox}"
+                                MaxHeight="220"
+                                Margin="0,3,0,0"
+                                Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource PrimaryBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="4">
+                            <ListBox x:Name="AddressSuggestionsList"
+                                     ItemsSource="{Binding AddressSuggestions}"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FlowDirection="RightToLeft"
+                                     PreviewMouseLeftButtonDown="OnAddressSuggestionMouseDown">
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="Padding" Value="10,6" />
+                                        <Setter Property="Cursor" Value="Hand" />
+                                        <Setter Property="FontSize" Value="13" />
+                                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                        </Border>
+                    </Popup>
+                </Grid>
                 <ui:TextBox x:Name="DraftBaqayaBox" Grid.Row="2" Grid.Column="8" Padding="10,7" FlowDirection="LeftToRight" beh:WesternDigitsBehavior.IsEnabled="True" PlaceholderText="0" Text="{Binding DraftBaqaya, Converter={StaticResource FlexibleDecimalConverter}, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />
                 <ui:TextBox x:Name="DraftBaqayaNoteBox" Grid.Row="2" Grid.Column="10" Padding="10,7" PlaceholderText="{Binding Loc[LabelReference]}" Text="{Binding DraftBaqayaNote, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />
                 <ui:TextBox x:Name="DraftDirhamBox" Grid.Row="2" Grid.Column="12" Padding="10,7" FlowDirection="LeftToRight" beh:WesternDigitsBehavior.IsEnabled="True" PlaceholderText="0" Text="{Binding DraftDirham, Converter={StaticResource FlexibleDecimalConverter}, UpdateSourceTrigger=PropertyChanged}" KeyDown="OnDraftKeyDown" />

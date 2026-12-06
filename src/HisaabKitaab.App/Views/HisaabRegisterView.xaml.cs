@@ -224,6 +224,71 @@ public partial class HisaabRegisterView : UserControl
         }
     }
 
+    private void OnDraftAddressPreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (DataContext is not HisaabRegisterViewModel vm) return;
+        if (!vm.IsAddressSuggestionsOpen || vm.AddressSuggestions.Count == 0) return;
+
+        switch (e.Key)
+        {
+            case Key.Down:
+                AddressSuggestionsList.SelectedIndex =
+                    (AddressSuggestionsList.SelectedIndex + 1) % vm.AddressSuggestions.Count;
+                AddressSuggestionsList.ScrollIntoView(AddressSuggestionsList.SelectedItem);
+                e.Handled = true;
+                break;
+
+            case Key.Up:
+                AddressSuggestionsList.SelectedIndex = AddressSuggestionsList.SelectedIndex <= 0
+                    ? vm.AddressSuggestions.Count - 1
+                    : AddressSuggestionsList.SelectedIndex - 1;
+                AddressSuggestionsList.ScrollIntoView(AddressSuggestionsList.SelectedItem);
+                e.Handled = true;
+                break;
+
+            case Key.Enter:
+            case Key.Tab:
+                if (AddressSuggestionsList.SelectedItem is string selected)
+                {
+                    vm.AcceptAddressSuggestion(selected);
+                    DraftAddressBox.CaretIndex = DraftAddressBox.Text?.Length ?? 0;
+                    if (e.Key == Key.Enter)
+                    {
+                        DraftBaqayaBox.Focus();
+                        e.Handled = true;
+                    }
+                }
+                else
+                {
+                    vm.CloseAddressSuggestions();
+                }
+                break;
+
+            case Key.Escape:
+                vm.CloseAddressSuggestions();
+                e.Handled = true;
+                break;
+        }
+    }
+
+    private void OnDraftAddressLostFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (DataContext is HisaabRegisterViewModel vm)
+            vm.CloseAddressSuggestions();
+    }
+
+    private void OnAddressSuggestionMouseDown(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is not HisaabRegisterViewModel vm) return;
+        var item = ItemsControl.ContainerFromElement(AddressSuggestionsList, e.OriginalSource as DependencyObject) as ListBoxItem;
+        if (item?.Content is string suggestion)
+        {
+            vm.AcceptAddressSuggestion(suggestion);
+            DraftBaqayaBox.Focus();
+            e.Handled = true;
+        }
+    }
+
     private void OnDraftKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;

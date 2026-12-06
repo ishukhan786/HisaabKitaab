@@ -83,6 +83,24 @@ public class HisaabRegisterRepository : RepositoryBase<HisaabRegisterEntry>, IHi
         return list;
     }
 
+    public async Task<IReadOnlyList<string>> GetDistinctAddressesAsync(CancellationToken cancellationToken = default)
+    {
+        var raw = await Context.HisaabRegisterEntries
+            .AsNoTracking()
+            .Where(e => !string.IsNullOrEmpty(e.Address))
+            .Select(e => e.Address)
+            .Distinct()
+            .Take(2000)
+            .ToListAsync(cancellationToken);
+
+        return raw
+            .Select(a => a.Trim())
+            .Where(a => !string.IsNullOrEmpty(a))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(a => a, UrduTextHelper.UrduComparer)
+            .ToList();
+    }
+
     public async Task<int> GetEntryCountByDateAsync(DateTime date, CancellationToken cancellationToken = default)
     {
         var d = date.Date;
