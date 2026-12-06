@@ -129,6 +129,8 @@ public partial class App : Application
         {
             try
             {
+                await DatabaseInitializer.OptimizeAsync(_host.Services);
+
                 using var scope = _host.Services.CreateScope();
                 var backupService = scope.ServiceProvider.GetRequiredService<IBackupService>();
                 await backupService.RunDailyExitBackupAsync();

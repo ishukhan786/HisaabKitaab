@@ -63,15 +63,18 @@ public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
         entry.CreatedAt = DateTime.UtcNow;
         Context.CustomerLedgerEntries.Add(entry);
         await Context.SaveChangesAsync(cancellationToken);
-        await RecalculateCustomerBalancesAsync(entry.CustomerId, cancellationToken);
+        await RecalculateCustomerBalancesFromDateAsync(entry.CustomerId, entry.Date, cancellationToken);
         return entry;
     }
 
     public async Task UpdateLedgerEntryAsync(CustomerLedgerEntry entry, CancellationToken cancellationToken = default)
     {
         var tracked = await Context.CustomerLedgerEntries.FirstOrDefaultAsync(e => e.Id == entry.Id, cancellationToken);
+        var recalcFrom = entry.Date.Date;
         if (tracked is not null)
         {
+            if (tracked.Date.Date < recalcFrom)
+                recalcFrom = tracked.Date.Date;
             tracked.Date = entry.Date.Date;
             tracked.Details = entry.Details;
             tracked.Banam = entry.Banam;
@@ -87,7 +90,7 @@ public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
         }
 
         await Context.SaveChangesAsync(cancellationToken);
-        await RecalculateCustomerBalancesAsync(entry.CustomerId, cancellationToken);
+        await RecalculateCustomerBalancesFromDateAsync(entry.CustomerId, recalcFrom, cancellationToken);
     }
 
     public async Task DeleteLedgerEntryAsync(int entryId, CancellationToken cancellationToken = default)
@@ -95,31 +98,52 @@ public class CustomerRepository : RepositoryBase<Customer>, ICustomerRepository
         var entry = await Context.CustomerLedgerEntries.FirstOrDefaultAsync(e => e.Id == entryId, cancellationToken);
         if (entry is null) return;
 
+        var affectedDate = entry.Date.Date;
         entry.IsDeleted = true;
         entry.DeletedAt = DateTime.UtcNow;
         entry.UpdatedAt = DateTime.UtcNow;
         await Context.SaveChangesAsync(cancellationToken);
-        await RecalculateCustomerBalancesAsync(entry.CustomerId, cancellationToken);
+        await RecalculateCustomerBalancesFromDateAsync(entry.CustomerId, affectedDate, cancellationToken);
     }
 
     public async Task RecalculateCustomerBalancesAsync(int customerId, CancellationToken cancellationToken = default)
+        => await RecalculateCustomerBalancesFromDateAsync(customerId, DateTime.MinValue, cancellationToken);
+
+    private async Task RecalculateCustomerBalancesFromDateAsync(int customerId, DateTime fromDate, CancellationToken cancellationToken = default)
     {
+        var d = fromDate.Date;
+        decimal running = 0m;
+
+        if (d > DateTime.MinValue)
+        {
+            var prevBaqaya = await Context.CustomerLedgerEntries
+                .AsNoTracking()
+                .Where(e => e.CustomerId == customerId && e.Date < d)
+                .OrderByDescending(e => e.Date)
+                .ThenByDescending(e => e.SortOrder)
+                .ThenByDescending(e => e.Id)
+                .Select(e => (decimal?)e.Baqaya)
+                .FirstOrDefaultAsync(cancellationToken);
+
+            running = prevBaqaya ?? 0m;
+        }
+
         var entries = await Context.CustomerLedgerEntries
-            .Where(e => e.CustomerId == customerId)
+            .Where(e => e.CustomerId == customerId && e.Date >= d)
             .OrderBy(e => e.Date)
             .ThenBy(e => e.SortOrder)
             .ThenBy(e => e.Id)
             .ToListAsync(cancellationToken);
 
-        decimal running = 0m;
         foreach (var item in entries)
         {
             running += item.Banam - item.Jama;
-            item.Baqaya = running;
+            if (item.Baqaya != running)
+                item.Baqaya = running;
         }
 
         var customer = await Context.Customers.FirstOrDefaultAsync(c => c.Id == customerId, cancellationToken);
-        if (customer is not null)
+        if (customer is not null && customer.CurrentBalance != running)
         {
             customer.CurrentBalance = running;
             customer.UpdatedAt = DateTime.UtcNow;

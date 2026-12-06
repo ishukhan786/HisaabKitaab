@@ -48,22 +48,30 @@ public static class DatabaseInitializer
             await db.Database.ExecuteSqlRawAsync("PRAGMA journal_mode=WAL;", cancellationToken);
             await db.Database.ExecuteSqlRawAsync("PRAGMA synchronous=NORMAL;", cancellationToken);
             await db.Database.ExecuteSqlRawAsync("PRAGMA temp_store=MEMORY;", cancellationToken);
-            await db.Database.ExecuteSqlRawAsync("PRAGMA cache_size=-16000;", cancellationToken);
-            await db.Database.ExecuteSqlRawAsync("PRAGMA mmap_size=67108864;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA cache_size=-64000;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA mmap_size=268435456;", cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA busy_timeout=5000;", cancellationToken);
 
-            // Composite indexes for fast queries at 100,000+ entries
+            // Composite & covering indexes engineered for 1,000,000+ entries
             await db.Database.ExecuteSqlRawAsync(
                 "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_IsDeleted_PartyId_Date_SerialNo ON HisaabRegisterEntries (IsDeleted, PartyId, Date, SerialNo, Id);",
                 cancellationToken);
             await db.Database.ExecuteSqlRawAsync(
-                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_IsDeleted_Date_PartyId ON HisaabRegisterEntries (IsDeleted, Date, PartyId);",
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_Cover_PartySerial ON HisaabRegisterEntries (IsDeleted, PartyId, SerialNo, Id);",
                 cancellationToken);
             await db.Database.ExecuteSqlRawAsync(
-                "CREATE INDEX IF NOT EXISTS IX_RoznamchaEntries_IsDeleted_Date_SortOrder ON RoznamchaEntries (IsDeleted, Date, SortOrder, Id);",
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_Cover_PartySummary ON HisaabRegisterEntries (IsDeleted, PartyId, Date, Baqaya, Dirham, Pkr);",
                 cancellationToken);
             await db.Database.ExecuteSqlRawAsync(
-                "CREATE INDEX IF NOT EXISTS IX_CustomerLedgerEntries_IsDeleted_CustomerId_Date ON CustomerLedgerEntries (IsDeleted, CustomerId, Date, SortOrder, Id);",
+                "CREATE INDEX IF NOT EXISTS IX_HisaabRegisterEntries_Cover_DateParty ON HisaabRegisterEntries (IsDeleted, Date, PartyId, Baqaya, Dirham, Pkr);",
                 cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_RoznamchaEntries_Cover_OpeningBalance ON RoznamchaEntries (IsDeleted, Date, SortOrder, Id, Baqaya);",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync(
+                "CREATE INDEX IF NOT EXISTS IX_CustomerLedgerEntries_Cover_CustomerBalance ON CustomerLedgerEntries (IsDeleted, CustomerId, Date, SortOrder, Id, Baqaya);",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("PRAGMA optimize;", cancellationToken);
         }
         catch (Exception ex)
         {
@@ -74,6 +82,20 @@ public static class DatabaseInitializer
 
             throw new InvalidOperationException(
                 "ڈیٹا بیس اپ ڈیٹ ناکام ہوگیا۔ پرانا بیک اپ محفوظ طریقے سے بحال کر دیا گیا ہے۔", ex);
+        }
+    }
+
+    public static async Task OptimizeAsync(IServiceProvider services, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            using var scope = services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            await db.Database.ExecuteSqlRawAsync("PRAGMA optimize;", cancellationToken);
+        }
+        catch
+        {
+            // Non-fatal maintenance hook on shutdown.
         }
     }
 }

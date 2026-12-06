@@ -155,14 +155,14 @@ public class HisaabRegisterRepository : RepositoryBase<HisaabRegisterEntry>, IHi
     public async Task<int> GetNextSerialNoAsync(int? partyId = null, CancellationToken cancellationToken = default)
     {
         var startNo = await GetStartingSerialNoAsync(partyId, cancellationToken);
-        var q = Context.HisaabRegisterEntries.AsQueryable();
+        var q = Context.HisaabRegisterEntries.AsNoTracking();
         if (partyId.HasValue)
             q = q.Where(e => e.PartyId == partyId.Value);
         else
             q = q.Where(e => e.PartyId == null);
 
-        var count = await q.CountAsync(cancellationToken);
-        return startNo + count;
+        var maxSerial = await q.MaxAsync(e => (int?)e.SerialNo, cancellationToken);
+        return maxSerial.HasValue ? Math.Max(startNo, maxSerial.Value + 1) : startNo;
     }
 
     public async Task ResequencePartySerialsAsync(int? partyId = null, CancellationToken cancellationToken = default)

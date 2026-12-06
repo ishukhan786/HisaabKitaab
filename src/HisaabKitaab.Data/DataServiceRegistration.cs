@@ -11,8 +11,11 @@ public static class DataServiceRegistration
     public static IServiceCollection AddHisaabKitaabData(this IServiceCollection services)
     {
         var dbPath = DatabaseInitializer.GetDatabasePath();
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlite($"Data Source={dbPath}"));
+        services.AddSingleton<SqlitePragmaConnectionInterceptor>();
+        services.AddDbContextPool<AppDbContext>((sp, options) =>
+            options.UseSqlite($"Data Source={dbPath}")
+                   .AddInterceptors(sp.GetRequiredService<SqlitePragmaConnectionInterceptor>()),
+            poolSize: 32);
 
         services.AddScoped<ICustomerRepository, CustomerRepository>();
         services.AddScoped<IRoznamchaRepository, RoznamchaRepository>();
